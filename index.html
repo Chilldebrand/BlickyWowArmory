@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a19">
+  <title>Protection Warrior Pre-Raid Gear Checklist</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101a19; --panel: #192624; --panel2: #20312e; --line: #334743;
+      --text: #eff6ef; --muted: #b1c2ba; --accent: #c99750; --green: #16472e;
+      --green-line: #50b576; --focus: #f2c879;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% -20%, #29413b 0, var(--bg) 58%); color: var(--text); font: 16px/1.5 system-ui, Segoe UI, sans-serif; }
+    main { max-width: 980px; margin: auto; padding: 36px 20px 64px; }
+    header { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg,#253a35,#182321); box-shadow: 0 14px 45px #0004; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: clamp(1.8rem,5vw,2.7rem); line-height: 1.12; }
+    h2 { font-size: 1.35rem; margin: 30px 0 12px; }
+    .sub, .source-note { color: var(--muted); }
+    .source-note { margin: 12px 0 0; font-size: .92rem; }
+    a { color: #f0c778; }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 10px; }
+    .tabs { display:flex; gap:8px; margin:20px 0 0; border-bottom:1px solid var(--line); }
+    .tab-button { border-radius:9px 9px 0 0; border-bottom:0; padding:11px 16px; color:var(--muted); }
+    .tab-button[aria-selected="true"] { background:#31443e; color:var(--text); box-shadow: inset 0 -3px var(--accent); }
+    .tab-panel[hidden] { display:none; }
+    .rank-list { display:grid; gap:12px; margin:16px 0; }
+    .rank-card { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px; border:1px solid var(--line); border-radius:14px; background:#172321; }
+    .rank-card.top { border-color:#a88956; background:linear-gradient(110deg,#3a3223,#192522 65%); }
+    .rank-num { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#c99750; color:#171b18; font-weight:900; font-size:1.1rem; }
+    .rank-card h3 { margin:0 0 3px; font-size:1.05rem; }
+    .rank-card p { margin:4px 0; color:var(--muted); }
+    .rank-card .cost { color:#f0c778; font-weight:750; }
+    .rank-card .priority-note { display:inline-block; margin:0 0 6px; color:#f0c778; font-size:.83rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .buy-check { display:flex; align-items:center; gap:8px; margin-top:8px; color:#c8d5ce; font-size:.9rem; cursor:pointer; }
+    .buy-check input { width:18px; height:18px; accent-color:var(--green-line); }
+    .callout { padding:16px; border:1px solid var(--line); border-radius:12px; background:#20312e; color:var(--muted); }
+    .callout strong { color:var(--text); }
+    .progress-wrap { flex: 1 1 280px; }
+    .progress-label { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+    progress { width: 100%; height: 11px; accent-color: var(--green-line); }
+    button { border: 1px solid #64756e; border-radius: 9px; padding: 9px 13px; background: #24332f; color: var(--text); font: inherit; cursor: pointer; }
+    button:hover { background: #31443e; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .group { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,420px),1fr)); gap: 14px; }
+    .slot { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #172321; transition: background .2s,border-color .2s,transform .2s; }
+    .slot.complete { background: linear-gradient(120deg,var(--green),#183729); border-color: var(--green-line); }
+    .slot h3 { display:flex; align-items:center; justify-content:space-between; margin:0; padding:13px 15px; background:#ffffff08; font-size:1.05rem; }
+    .status { color:var(--muted); font-size:.78rem; font-weight:600; }
+    .complete .status { color:#a8efbf; }
+    .items { padding: 3px 14px 12px; }
+    label.item { display:grid; grid-template-columns:22px 28px 36px minmax(0,1fr); align-items:center; gap:9px; padding:10px 2px; border-top:1px solid #ffffff12; cursor:pointer; }
+    label.item:first-child { border-top:0; }
+    input[type=checkbox] { width:18px; height:18px; margin:3px 0 0; accent-color:var(--green-line); cursor:pointer; }
+    .rank-letter { display:grid; place-items:center; width:25px; height:25px; border-radius:6px; background:#31443e; color:#f0c778; font-weight:850; font-size:.78rem; }
+    .item-icon { display:inline-grid; place-items:center; width:36px; height:36px; overflow:hidden; border:1px solid #53665d; border-radius:7px; background-color:#273631; flex:0 0 auto; }
+    .item-icon img { display:block; width:100%; height:100%; object-fit:cover; }
+    .item-icon:hover { border-color:var(--focus); transform:scale(1.06); }
+    .item-icon.fallback { background:linear-gradient(135deg,#394d46,#1c2825); }
+    .target-section { margin:18px 0 26px; }
+    .target-section h3 { margin:0 0 10px; color:var(--accent); }
+    .target-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:12px; }
+    .target-slot { padding:13px 15px; border:1px solid var(--line); border-radius:12px; background:#172321; }
+    .target-slot h4 { margin:0 0 9px; font-size:1rem; }
+    .target-option { display:grid; grid-template-columns:27px 36px minmax(0,1fr); align-items:center; gap:9px; padding:9px 0; border-top:1px solid #ffffff12; }
+    .target-option:first-of-type { border-top:0; }
+    .target-source { display:block; color:var(--muted); font-size:.86rem; }
+    .name { display:block; font-weight:700; }
+    .source { display:block; color:var(--muted); font-size:.88rem; }
+    input:checked + span .name { color:#b8efc8; }
+    input:checked + span .source { color:#cee1d3; }
+    footer { margin-top:30px; padding:18px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:.9rem; background:#172321; }
+    @media (max-width:560px) { main{padding:18px 12px 40px} header{padding:20px} }
+    @media print { :root{color-scheme:light} body{background:white;color:#111} header,.slot,footer,.rank-card,.callout{background:white;border-color:#999;box-shadow:none} .sub,.source,.source-note,.status,footer,.progress-label,.rank-card p,.callout{color:#333} button,.tabs{display:none} .group{display:block}.slot,.rank-card{break-inside:avoid;margin:8px 0} a{color:#111} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">WoW: Forever · Patch 1.60.1</div>
+    <h1>Protection Warrior<br>Pre-Raid Gear Checklist</h1>
+    <div class="sub">Balanced set · Mark any item you own. A slot turns green once at least one option is checked.</div>
+    <p class="source-note">Based on the <a href="https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear" target="_blank" rel="noopener">Wowhead Protection Warrior BiS guide</a>. Progress saves automatically in this browser.</p>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Gear tools">
+    <button class="tab-button" id="gearTab" role="tab" aria-selected="true" aria-controls="checklistPanel" type="button">Pre-Raid Checklist</button>
+    <button class="tab-button" id="targetsTab" role="tab" aria-selected="false" aria-controls="targetsPanel" type="button">Dungeon &amp; Quest Targets</button>
+    <button class="tab-button" id="boeTab" role="tab" aria-selected="false" aria-controls="boePanel" type="button">BOE Upgrades</button>
+    <button class="tab-button" id="sealsTab" role="tab" aria-selected="false" aria-controls="sealsPanel" type="button">Booty Bay Reals</button>
+  </nav>
+  <section class="tab-panel" id="checklistPanel" role="tabpanel" aria-labelledby="gearTab">
+    <section class="toolbar" aria-label="Checklist progress and actions">
+      <div class="progress-wrap"><div class="progress-label"><span id="progressText">0 of 15 slots covered</span><span id="itemText">0 of 45 items</span></div><progress id="progress" max="15" value="0"></progress></div>
+      <button id="reset" type="button">Reset checklist</button>
+      <button id="print" type="button">Print checklist</button>
+    </section>
+    <div id="gear"></div>
+    <footer><strong>Tip:</strong> Rings, trinkets, and weapons can use multiple equipment slots in-game. This checklist tracks each gear category as covered when at least one listed option is checked. Tier 0.5 pieces come from the Heroism upgrade questline.</footer>
+  </section>
+  <section class="tab-panel" id="targetsPanel" role="tabpanel" aria-labelledby="targetsTab" hidden>
+    <h2>Dungeon and quest targets by slot</h2>
+    <p class="sub">Each slot lists the main dungeon or quest target as A, with alternatives B and C below it. Click an item icon for its Wowhead details. Your equipped waist is already a strong guide-listed option.</p>
+    <div id="targetGear"></div>
+    <h2>Recommended Tarnished Undermine Real purchase order</h2>
+    <p class="sub">Ranked for your level 60 Protection Warrior using the currently equipped items on your Armory. Mark a purchase when you have bought it; progress saves in this browser.</p>
+    <div class="rank-list">
+      <article class="rank-card top"><div class="rank-num">1</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=272415" data-wowhead="item=272415" aria-label="Stalwart Cloak icon"></a> Stalwart Cloak</h3><div class="cost">75 Tarnished Undermine Real · Highest priority</div><p><strong>Replace:</strong> Regal Direhorn Drape. The Stalwart adds 80 armor, 3 stamina, and 1% hit over the cloak shown on your Armory. A strong upgrade for both survival and threat.</p><label class="buy-check"><input type="checkbox" data-buy="stalwart"> Bought</label></div></article>
+      <article class="rank-card top"><div class="rank-num">2</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=272440" data-wowhead="item=272440" aria-label="Defender's Grip Stabilizer icon"></a> Defender's Grip Stabilizer</h3><div class="cost">125 Tarnished Undermine Real · Best defensive trinket purchase</div><p><strong>Replace:</strong> Greater Insignia of the Alliance for tanking encounters. Provides +13 Defense and an on-use block chance increase. This is the best second purchase if you are prioritizing protection and survivability.</p><label class="buy-check"><input type="checkbox" data-buy="defender"> Bought</label></div></article>
+      <article class="rank-card top"><div class="rank-num">3</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=272408" data-wowhead="item=272408" aria-label="Cutthroat's Signet icon"></a> Cutthroat's Signet</h3><div class="cost">75 Tarnished Undermine Real · Strong ring upgrade</div><p><strong>Replace:</strong> Drakeclaw Band of the Bandit. It trades 4 defense, 1 stamina, and 10 attack power for 10 more agility and 1% hit. Favor it if you want more hit and threat; keep Drakeclaw if you value the defense.</p><label class="buy-check"><input type="checkbox" data-buy="cutthroat"> Bought</label></div></article>
+      <article class="rank-card"><div class="rank-num">4</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=272437" data-wowhead="item=272437" aria-label="Adaptive Combat Assistant icon"></a> Adaptive Combat Assistant</h3><div class="cost">125 Tarnished Undermine Real · Offensive threat alternative</div><p><strong>Replace:</strong> Greater Insignia of the Alliance for PvE. Adds expertise and an on-use absorb that can deal nearby damage when it expires. Pick this over Defender's Grip Stabilizer when threat matters more than defense.</p><label class="buy-check"><input type="checkbox" data-buy="adaptive"> Bought</label></div></article>
+      <article class="rank-card"><div class="rank-num">5</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=272414" data-wowhead="item=272414" aria-label="Howler's Furs icon"></a> Howler's Furs</h3><div class="cost">75 Tarnished Undermine Real · Offensive cloak alternative</div><p><strong>Replace:</strong> Regal Direhorn Drape when prioritizing threat or gearing Fury/Arms. It is an alternative to Stalwart Cloak, not a second cloak upgrade you need to buy; choose it instead of Stalwart for a more offensive setup.</p><label class="buy-check"><input type="checkbox" data-buy="howler"> Bought</label></div></article>
+    </div>
+    <div class="callout"><strong>Hold off on Valiant's Waistguard (100 Reals).</strong> Your equipped Girdle of Extracted Answers is already the Protection guide's offensive BiS waist. Valiant's is the balanced defensive option, so it is only worth considering if you decide to trade some offense for defense. Do not buy both cloaks; Stalwart is the balanced tanking pick, Howler's is the offensive pick.</div>
+    <p class="source-note">Sources: <a href="https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear" target="_blank" rel="noopener">Protection Warrior BiS guide</a> · <a href="https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/blicky-bambino" target="_blank" rel="noopener">Blicky Bambino Armory</a></p>
+  </section>
+  <section class="tab-panel" id="boePanel" role="tabpanel" aria-labelledby="boeTab" hidden>
+    <h2>BOE upgrades to watch for</h2>
+    <p class="sub">These can be bought from the Auction House when listed, or found as world drops. Ranked by how relevant they look against your currently equipped gear and the Protection guide.</p>
+    <div class="rank-list">
+      <article class="rank-card top"><div class="rank-num">1</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=287033" data-wowhead="item=287033" aria-label="Furbolg Berserker's Boots icon"></a> Furbolg Berserker's Boots</h3><div class="cost">BOE · Blackmaw Hold trash · also check the Auction House</div><p><strong>Replace:</strong> Commander's Boots of the Bear. The guide calls these its best all-around boots due to 1% Expertise. It notes the BOE can be expensive and has a low drop chance.</p></div></article>
+      <article class="rank-card"><div class="rank-num">2</div><div><h3><a class="item-icon icontinyl q4" href="https://www.wowhead.com/forever/item=14551" data-wowhead="item=14551" aria-label="Edgemaster's Handguards icon"></a> Edgemaster's Handguards</h3><div class="cost">World BOE · Auction House</div><p><strong>Replace:</strong> Boneclenched Gauntlets for a threat-focused set. The guide ranks these an offensive BiS option for their Expertise, but they sacrifice stamina and armor; keep your current gloves for a sturdier tank set unless threat is your priority.</p></div></article>
+      <article class="rank-card"><div class="rank-num">3</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=14557" data-wowhead="item=14557" aria-label="The Lion Horn of Stormwind icon"></a> The Lion Horn of Stormwind</h3><div class="cost">World BOE · Auction House</div><p><strong>Replace:</strong> Greater Insignia of the Alliance for raid tanking. The guide lists this as a useful defensive trinket, including an armor benefit for your co-tank. You already own Hand of Justice, so it can fill the second trinket slot.</p></div></article>
+      <article class="rank-card"><div class="rank-num">4</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=1169" data-wowhead="item=1169" aria-label="Blackskull Shield icon"></a> Blackskull Shield</h3><div class="cost">World BOE · Auction House · offensive option</div><p><strong>Replace:</strong> Fatebound Buckler if you want more threat. The guide calls it the offensive BiS shield for its Expertise, but favors The Immovable Object for balanced defense.</p></div></article>
+      <article class="rank-card"><div class="rank-num">5</div><div><h3><a class="item-icon icontinyl q3" href="https://www.wowhead.com/forever/item=2246" data-wowhead="item=2246" aria-label="Myrmidon's Signet icon"></a> Myrmidon's Signet</h3><div class="cost">World BOE · Auction House</div><p><strong>Use:</strong> A defensive ring option if the dungeon/reputation ring targets are unavailable. Lower priority than the instance and quest options in your second tab.</p></div></article>
+    </div>
+  </section>
+  <section class="tab-panel" id="sealsPanel" role="tabpanel" aria-labelledby="sealsTab" hidden>
+    <h2>Booty Bay vendor priorities for Protection</h2>
+    <p class="sub">This covers the vendor’s Warrior-relevant cloaks, belt, rings, and trinkets, ranked against the gear on your Armory. Pick one option for a slot: Stalwart or Howler’s for your cloak, Awareness or Cutthroat for a ring, and only one Undermine vendor trinket can be equipped at a time.</p>
+    <div id="vendorGear"></div>
+    <div class="callout"><strong>Vendor scope:</strong> Pix also sells class-specific belts and relics for other classes. Valiant’s Waistguard is the Warrior belt; the caster belts, idols, librams, and totems do not fit your Warrior.</div>
+    <p class="source-note">Vendor location and costs: <a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview" target="_blank" rel="noopener">Tarnished Undermine Real vendor guide</a> · <a href="https://www.wowhead.com/forever/npc=227853/pix-xizzix" target="_blank" rel="noopener">Pix Xizzix</a></p>
+  </section>
+</main>
+<script src="https://wow.zamimg.com/widgets/power.js" defer></script>
+<script>
+const itemIds = {
+  "Helm of the Executioner":22411,"Faceguard of Heroism":226869,"Crown of Heroism":226860,
+  "Pauldrons of Heroism":226867,"Spaulders of Containment":287022,"Ebonsteel Spaulders":12557,
+  "Stalwart Cloak":272415,"Howler's Furs":272414,"Arcanoweave Cloak":272411,"Drape of Recovery":272413,"Shifting Cloak":18511,
+  "Breastplate of the Chromatic Flight":12895,"Breastplate of Heroism":226862,"Savage Gladiator Chain":11726,
+  "Wristguards of Heroism":226865,"Battleborn Armbraces":12936,"Gargantuan Wristguards":280010,
+  "Handguards of Heroism":226870,"Gauntlets of Heroism":226861,"Edgemaster's Handguards":14551,"Reiver Claws":13162,
+  "Valiant's Waistguard":272403,"Girdle of Extracted Answers":276742,"Brigam Girdle":13142,
+  "Handcrafted Mastersmith Leggings":13498,"Sentinel's Plate Legguards":22672,"Legguards of Heroism":226868,"Legplates of Reinforced Crystal":280024,
+  "Furbolg Berserker's Boots":287033,"Sabatons of Heroism":226871,"Ribsteel Footguards":13259,"Grimy Metal Boots":1454,
+  "Beads of Ogre Might":22150,"Mark of Fordring":15411,"Horn of Ve'han":275736,
+  "Cutthroat's Signet":272408,"Blackstone Ring":17713,"Magni's Will":12548,"Painweaver Band":13098,
+  "Ring of Awareness":272409,"Blessed Band of Light":272407,"Channeler's Ring":272406,
+  "Adaptive Combat Assistant":272437,"Weakness Analyzer":272438,"Serenity Field":272439,"Defender's Grip Stabilizer":272440,"Valiant's Waistguard":272403,"Royal Seal of Eldre'Thalas":18466,"Heart of Wyrmthalak":22321,
+  "Ironfoe":11684,"Iceblade Hacker":13952,"Persuader":22384,
+  "The Immovable Object":19321,"Blackskull Shield":1169,"Intricately Runed Shield":18696,"Draconian Deflector":12602,
+  "Satyr's Bow":18323,"Deep Jungle Rifle":280020,"Bloodseeker":19107,"Blackcrow":12651,"Gorewood Bow":16996,
+  "Stoneskin Gargoyle Cape":13397,"Cloak of the Tidemistress":276737,
+  "The Lion Horn of Stormwind":14557,"Myrmidon's Signet":2246
+};
+const iconNames = {
+  "Helm of the Executioner":"inv_helmet_21","Faceguard of Heroism":"inv_helmet_03","Crown of Heroism":"inv_helmet_03",
+  "Pauldrons of Heroism":"inv_shoulder_15","Spaulders of Containment":"inv_shoulder_23","Ebonsteel Spaulders":"inv_shoulder_22",
+  "Stalwart Cloak":"inv_misc_cape_18","Howler's Furs":"inv_misc_cape_10","Arcanoweave Cloak":"inv_misc_cape_05","Drape of Recovery":"inv_misc_cape_06","Shifting Cloak":"inv_misc_cape_18",
+  "Breastplate of the Chromatic Flight":"inv_chest_plate_06","Breastplate of Heroism":"inv_chest_plate_03","Savage Gladiator Chain":"inv_chest_chain_03",
+  "Wristguards of Heroism":"inv_bracer_07","Battleborn Armbraces":"inv_bracer_14","Gargantuan Wristguards":"inv_bracer_07",
+  "Handguards of Heroism":"inv_gauntlets_10","Gauntlets of Heroism":"inv_gauntlets_10","Edgemaster's Handguards":"inv_gauntlets_04","Reiver Claws":"inv_gauntlets_04",
+  "Valiant's Waistguard":"inv_belt_33","Girdle of Extracted Answers":"inv_belt_15","Brigam Girdle":"inv_belt_09",
+  "Handcrafted Mastersmith Leggings":"inv_pants_04","Sentinel's Plate Legguards":"inv_pants_04","Legguards of Heroism":"inv_pants_04","Legplates of Reinforced Crystal":"inv_pants_04",
+  "Furbolg Berserker's Boots":"inv_boots_plate_06","Sabatons of Heroism":"inv_boots_plate_06","Ribsteel Footguards":"inv_boots_plate_06","Grimy Metal Boots":"inv_boots_05",
+  "Beads of Ogre Might":"inv_jewelry_necklace_09","Mark of Fordring":"inv_jewelry_necklace_07","Horn of Ve'han":"inv_jewelry_necklace_06",
+  "Cutthroat's Signet":"inv_jewelry_ring_01","Blackstone Ring":"inv_jewelry_ring_03","Magni's Will":"inv_jewelry_ring_03","Painweaver Band":"inv_jewelry_ring_03",
+  "Ring of Awareness":"inv_jewelry_ring_01","Blessed Band of Light":"inv_jewelry_ring_60","Channeler's Ring":"inv_jewelry_ring_24",
+  "Adaptive Combat Assistant":"inv_engineering_90_lightningbox","Weakness Analyzer":"inv_misc_blizzcon09_graphicscard","Serenity Field":"inv_misc_enggizmos_36","Defender's Grip Stabilizer":"ui_profession_engineering","Royal Seal of Eldre'Thalas":"inv_jewelry_talisman_05","Heart of Wyrmthalak":"inv_jewelry_talisman_01",
+  "Ironfoe":"inv_mace_21","Iceblade Hacker":"inv_sword_33","Persuader":"inv_mace_21",
+  "The Immovable Object":"inv_shield_05","Blackskull Shield":"inv_shield_05","Intricately Runed Shield":"inv_shield_05","Draconian Deflector":"inv_shield_05",
+  "Satyr's Bow":"inv_weapon_bow_07","Deep Jungle Rifle":"inv_weapon_rifle_06","Bloodseeker":"inv_weapon_crossbow_03","Blackcrow":"inv_weapon_bow_07","Gorewood Bow":"inv_weapon_bow_07",
+  "Stoneskin Gargoyle Cape":"inv_misc_cape_18","Cloak of the Tidemistress":"inv_misc_cape_18",
+  "The Lion Horn of Stormwind":"inv_misc_horn_01","Myrmidon's Signet":"inv_jewelry_ring_03"
+};
+function itemIcon(name) {
+  const id = itemIds[name];
+  const icon = document.createElement("a");
+  icon.className = "item-icon icontinyl q3";
+  icon.href = id ? "https://www.wowhead.com/forever/item="+id : "#";
+  if (id) { icon.dataset.wowhead = "item="+id; icon.dataset.game = "wow"; icon.dataset.type = "item"; }
+  icon.target = "_blank";
+  icon.rel = "noopener";
+  icon.setAttribute("aria-label",name+" item icon; opens Wowhead item details");
+  icon.title = name+" · view Wowhead details";
+  if (id) {
+    const image = document.createElement("img");
+    const iconName = iconNames[name] || "inv_misc_questionmark";
+    image.src = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
+    image.alt = "";
+    image.loading = "lazy";
+    image.onerror = () => { icon.classList.add("fallback"); image.remove(); };
+    icon.append(image);
+    icon.dataset.whIcon = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
+  } else icon.classList.add("fallback");
+  return icon;
+}
+const vendorItems = [
+  {name:"Valiant's Waistguard",slot:"Warrior belt",cost:100,tag:"Balanced Protection priority",note:"The Protection guide’s all-around waist BiS. It replaces the equipped Girdle of Extracted Answers when you want more defensive balance; keep the Girdle for its higher damage/threat setup."},
+  {name:"Stalwart Cloak",slot:"Cloak",cost:75,tag:"Best tank cloak",note:"Protection BiS cloak. Compared with the Regal Direhorn Drape on your Armory, this adds armor, stamina, and 1% hit. Strong survival and threat upgrade."},
+  {name:"Defender's Grip Stabilizer",slot:"Trinket",cost:125,tag:"Best defensive trinket",note:"Adds 13 Defense and an on-use 8% block chance for 15 seconds. Your first vendor trinket choice for tanking; it competes with the other Undermine trinkets for the unique slot."},
+  {name:"Ring of Awareness",slot:"Ring",cost:75,tag:"Best defensive ring",note:"Adds 8 Strength, 10 Stamina, and 9 Defense. Replace Drakeclaw Band of the Bandit for a sturdier set; keep Zarmok's Plated Signet for its hit and block value."},
+  {name:"Adaptive Combat Assistant",slot:"Trinket",cost:125,tag:"Threat trinket alternative",note:"The Protection guide’s offensive BiS vendor trinket: 2% less chance for your attacks to be dodged or parried, plus an absorb that can damage nearby enemies. Choose this over Defender's Grip for threat, not alongside it."},
+  {name:"Cutthroat's Signet",slot:"Ring",cost:75,tag:"Hit / threat ring alternative",note:"Adds 14 Agility, 8 Stamina, and 1% hit. Choose this instead of Ring of Awareness when threat matters more than Defense; it is an offensive alternative to your Drakeclaw ring."},
+  {name:"Howler's Furs",slot:"Cloak",cost:75,tag:"Offensive cloak alternative",note:"Adds 8 Stamina, 1% hit, and 28 Attack Power. The Protection guide lists it as the offensive BiS cloak; use it instead of Stalwart for threat or a Fury/Arms set, and do not buy both for the same set."},
+  {name:"Weakness Analyzer",slot:"Trinket",cost:125,tag:"Low priority burst option",note:"Its spell power is wasted for you, but the on-use effect grants 5% critical strike chance to attacks for 20 seconds. A niche burst option; the tank defense or threat trinkets are better Reals purchases."},
+  {name:"Arcanoweave Cloak",slot:"Cloak",cost:75,tag:"Skip for Protection",note:"Intellect, 1% spell hit, and spell damage make this a caster cloak. Its hit is for spells, so Stalwart or Howler is a better Warrior purchase."},
+  {name:"Drape of Recovery",slot:"Cloak",cost:75,tag:"Skip for Protection",note:"Stamina and mana regeneration with healing and spell damage bonuses. It is aimed at healers; Stalwart offers stronger tank stats for the same cost."},
+  {name:"Blessed Band of Light",slot:"Ring",cost:75,tag:"Skip for Protection",note:"Stamina and Spirit with healing and spell damage. The useful stamina does not outweigh the low-value caster stats versus Awareness or Cutthroat."},
+  {name:"Channeler's Ring",slot:"Ring",cost:75,tag:"Skip for Protection",note:"Intellect, spell hit, and spell damage are for caster builds; it does not improve your Protection set."},
+  {name:"Serenity Field",slot:"Trinket",cost:125,tag:"Skip for Protection",note:"Healing, spell damage, and a Spirit on-use effect are aimed at healers. Save the Reals for Defender's Grip or Adaptive Combat Assistant."}
+];
+const vendorRoot = document.querySelector("#vendorGear");
+const vendorList = document.createElement("div"); vendorList.className = "rank-list";
+vendorItems.forEach((item,i) => {
+  const card = document.createElement("article"); card.className = "rank-card"+(i<5?" top":"");
+  const rank = document.createElement("div"); rank.className = "rank-num"; rank.textContent = String(i+1);
+  const body = document.createElement("div");
+  const note = document.createElement("span"); note.className = "priority-note"; note.textContent = item.tag;
+  const heading = document.createElement("h3"); heading.append(itemIcon(item.name),document.createTextNode(" "+item.name));
+  const cost = document.createElement("div"); cost.className = "cost"; cost.textContent = item.slot+" · "+item.cost+" Tarnished Undermine Reals · Pix Xizzix, Booty Bay";
+  const description = document.createElement("p"); description.textContent = item.note;
+  body.append(note,heading,cost,description); card.append(rank,body); vendorList.append(card);
+});
+vendorRoot.append(vendorList);
+const sections = [
+  {title:"Armor", slots:[
+    ["Head", [["Helm of the Executioner","Baron Rivendare, Stratholme (Undead side)."],["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Shoulders", [["Pauldrons of Heroism","Tier 0.5 Heroism questline."],["Spaulders of Containment","Alcaz Prison (guide's offensive BiS alternative)."],["Ebonsteel Spaulders","Princess Moira Bronzebeard, Blackrock Depths."]]],
+    ["Back", [["Stalwart Cloak","Buy with 75 Tarnished Undermine Real."],["Howler's Furs","Buy with 75 Tarnished Undermine Real (offensive alternative)."],["Shifting Cloak","Leatherworking (crafted)."]]],
+    ["Chest", [["Breastplate of the Chromatic Flight","Complete the item quest; Chromatic Carapace drops from Gyth, Upper Blackrock Spire (Rend event). Very rare."],["Breastplate of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Savage Gladiator Chain","Gorosh the Dervish, Blackrock Depths (Arena)."]]],
+    ["Wrists", [["Wristguards of Heroism","Tier 0.5 Heroism questline."],["Battleborn Armbraces","Warchief Rend Blackhand, Upper Blackrock Spire (offensive alternative)."],["Gargantuan Wristguards","Titanosaur (world boss)."]]],
+    ["Hands", [["Handguards of Heroism","Tier 0.5 Heroism questline."],["Gauntlets of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Edgemaster's Handguards","World BOE; Auction House or world drop (offensive alternative)."]]],
+    ["Waist", [["Valiant's Waistguard","Buy with 100 Tarnished Undermine Real."],["Girdle of Extracted Answers","The Questioner, Alcaz Prison (offensive alternative)."],["Brigam Girdle","General Drakkisath, Upper Blackrock Spire."]]],
+    ["Legs", [["Handcrafted Mastersmith Leggings","Goraluk Anvilcrack, Upper Blackrock Spire."],["Sentinel's Plate Legguards","Exalted with Silverwing Sentinels (Warsong Gulch reputation)."],["Legguards of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Feet", [["Furbolg Berserker's Boots","Blackmaw Hold trash; BOE, also available on the Auction House."],["Sabatons of Heroism","Tier 0.5 Heroism questline."],["Ribsteel Footguards","Urok Doomhowl, Lower Blackrock Spire (Ommok's head event)."]]]
+  ]},
+  {title:"Jewelry", slots:[
+    ["Neck", [["Beads of Ogre Might","Falrin's Vendetta quest."],["Mark of Fordring","In Dreams questline; conflicts with Ornate Adamantium Breastplate."],["Horn of Ve'han","Work Well Done quest."]]],
+    ["Rings (two slots)", [["Cutthroat's Signet","Buy with 75 Tarnished Undermine Real."],["Blackstone Ring","Princess Theradras, Maraudon."],["Magni's Will","The Princess's Surprise quest."]]],
+    ["Trinkets (two slots)", [["Adaptive Combat Assistant","Buy with 125 Tarnished Undermine Real."],["Royal Seal of Eldre'Thalas","Complete the Codex of Defense quest."],["Heart of Wyrmthalak","Overlord Wyrmthalak, Lower Blackrock Spire."]]]
+  ]},
+  {title:"Weapons", slots:[
+    ["One-handed weapon", [["Ironfoe","Emperor Dagran Thaurissan, Blackrock Depths."],["Iceblade Hacker","Ras Frostwhisper, Scholomance."],["Persuader","Blacksmithing (crafted)."]]],
+    ["Shield", [["The Immovable Object","Exalted with Stormpike Guard (Alterac Valley)."],["Blackskull Shield","World BOE; Auction House or world drop (offensive alternative)."],["Intricately Runed Shield","Ras Frostwhisper, Scholomance."]]],
+    ["Ranged", [["Satyr's Bow","Zevrim Thornhoof, Dire Maul East."],["Deep Jungle Rifle","Thunderhoof (world boss)."],["Bloodseeker","Reward for Hero of the Stormpike (Alterac Valley)."]]]
+  ]}
+];
+const root = document.querySelector("#gear");
+const key = "wow-forever-protection-warrior-checklist-v1";
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch { checked = {}; }
+let itemCount = 0;
+for (const section of sections) {
+  const h = document.createElement("h2"); h.textContent = section.title; root.append(h);
+  const grid = document.createElement("div"); grid.className = "group"; root.append(grid);
+  for (const [slotName, items] of section.slots) {
+    const card = document.createElement("article"); card.className = "slot"; card.dataset.slot = slotName;
+    const heading = document.createElement("h3");
+    const title = document.createElement("span"); title.textContent = slotName;
+    const status = document.createElement("span"); status.className = "status";
+    heading.append(title,status); card.append(heading);
+    const list = document.createElement("div"); list.className = "items";
+    items.forEach(([name,source],i) => {
+      const id = section.title+"|"+slotName+"|"+i; itemCount++;
+      const label = document.createElement("label"); label.className = "item";
+      const input = document.createElement("input"); input.type = "checkbox"; input.checked = Boolean(checked[id]); input.dataset.id = id;
+      const rank = document.createElement("span"); rank.className = "rank-letter"; rank.textContent = String.fromCharCode(65+i); rank.setAttribute("aria-label","Option "+String.fromCharCode(65+i));
+      const copy = document.createElement("span"); const n = document.createElement("span"); n.className = "name"; n.textContent = name;
+      const s = document.createElement("span"); s.className = "source"; s.textContent = source;
+      copy.append(n,s); label.append(input,rank,itemIcon(name),copy); list.append(label);
+    });
+    card.append(list); grid.append(card);
+  }
+}
+const targetSections = [
+  {title:"Armor",slots:[
+    ["Head",[["Helm of the Executioner","Baron Rivendare · Stratholme (Undead)."],["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Shoulders",[["Pauldrons of Heroism","Tier 0.5 Heroism questline."],["Ebonsteel Spaulders","Princess Moira Bronzebeard · Blackrock Depths."],["Spaulders of Containment","Alcaz Prison."]]],
+    ["Back",[["Stoneskin Gargoyle Cape","Stonespine · Stratholme (Undead)."],["Cloak of the Tidemistress","Tidemistress Ca'zass."]]],
+    ["Chest",[["Breastplate of the Chromatic Flight","Quest item; Chromatic Carapace from Gyth · Upper Blackrock Spire (Rend event), very rare."],["Savage Gladiator Chain","Gorosh the Dervish · Blackrock Depths Arena."],["Breastplate of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Wrists",[["Wristguards of Heroism","Tier 0.5 Heroism questline."],["Battleborn Armbraces","Warchief Rend Blackhand · Upper Blackrock Spire."],["Gargantuan Wristguards","Titanosaur world boss."]]],
+    ["Hands",[["Handguards of Heroism","Tier 0.5 Heroism questline."],["Reiver Claws","Overlord Wyrmthalak · Lower Blackrock Spire."],["Gauntlets of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Waist",[["Girdle of Extracted Answers","Already equipped · The Questioner · Alcaz Prison."],["Brigam Girdle","General Drakkisath · Upper Blackrock Spire."]]],
+    ["Legs",[["Handcrafted Mastersmith Leggings","Goraluk Anvilcrack · Upper Blackrock Spire."],["Legguards of Heroism","Tier 0.5 Heroism questline."],["Legplates of Reinforced Crystal","Nanaya."]]],
+    ["Feet",[["Ribsteel Footguards","Urok Doomhowl · Lower Blackrock Spire (Ommok's head event)."],["Sabatons of Heroism","Tier 0.5 Heroism questline."]]]
+  ]},
+  {title:"Jewelry",slots:[
+    ["Neck",[["Beads of Ogre Might","Falrin's Vendetta · Dire Maul."],["Mark of Fordring","In Dreams questline."],["Horn of Ve'han","Work Well Done quest."]]],
+    ["Rings (two slots)",[["Blackstone Ring","Princess Theradras · Maraudon."],["Magni's Will","The Princess's Surprise quest."],["Painweaver Band","General Drakkisath · Upper Blackrock Spire."]]],
+    ["Trinkets (two slots)",[["Royal Seal of Eldre'Thalas","Codex of Defense quest."],["Heart of Wyrmthalak","Overlord Wyrmthalak · Lower Blackrock Spire."]]]
+  ]},
+  {title:"Weapons",slots:[
+    ["One-handed weapon",[["Ironfoe","Emperor Dagran Thaurissan · Blackrock Depths (very rare)."],["Iceblade Hacker","Ras Frostwhisper · Scholomance."]]],
+    ["Shield",[["Intricately Runed Shield","Ras Frostwhisper · Scholomance."],["Draconian Deflector","General Drakkisath · Upper Blackrock Spire."]]],
+    ["Ranged",[["Satyr's Bow","Zevrim Thornhoof · Dire Maul East."],["Blackcrow","Shadow Hunter Vosh'gajin · Lower Blackrock Spire."],["Gorewood Bow","The Scarlet Oracle, Demetria."]]]
+  ]}
+];
+const targetRoot = document.querySelector("#targetGear");
+for (const section of targetSections) {
+  const sectionEl = document.createElement("section"); sectionEl.className = "target-section";
+  const heading = document.createElement("h3"); heading.textContent = section.title; sectionEl.append(heading);
+  const grid = document.createElement("div"); grid.className = "target-grid";
+  for (const [slotName,options] of section.slots) {
+    const card = document.createElement("article"); card.className = "target-slot";
+    const slotHeading = document.createElement("h4"); slotHeading.textContent = slotName; card.append(slotHeading);
+    options.forEach(([name,source],i) => {
+      const row = document.createElement("div"); row.className = "target-option";
+      const rank = document.createElement("span"); rank.className = "rank-letter"; rank.textContent = String.fromCharCode(65+i);
+      const text = document.createElement("span"); text.className = "target-copy";
+      const itemName = document.createElement("strong"); itemName.textContent = name;
+      const itemSource = document.createElement("span"); itemSource.className = "target-source"; itemSource.textContent = source;
+      text.append(itemName,itemSource); row.append(rank,itemIcon(name),text); card.append(row);
+    });
+    grid.append(card);
+  }
+  sectionEl.append(grid); targetRoot.append(sectionEl);
+}
+function update() {
+  const inputs = [...document.querySelectorAll('#gear input[type="checkbox"]')];
+  let covered = 0;
+  document.querySelectorAll(".slot").forEach(card => {
+    const has = [...card.querySelectorAll("input")].some(input => input.checked);
+    card.classList.toggle("complete",has);
+    card.querySelector(".status").textContent = has ? "✓ Covered" : "Not covered";
+    if (has) covered++;
+  });
+  const owned = inputs.filter(i => i.checked).length;
+  document.querySelector("#progress").value = covered;
+  document.querySelector("#progressText").textContent = covered+" of 15 slots covered";
+  document.querySelector("#itemText").textContent = owned+" of "+itemCount+" items";
+  checked = Object.fromEntries(inputs.filter(i => i.checked).map(i => [i.dataset.id,true]));
+  try { localStorage.setItem(key,JSON.stringify(checked)); } catch {}
+}
+document.addEventListener("change",e => { if (e.target.matches('#gear input[type="checkbox"]')) update(); });
+document.querySelector("#reset").addEventListener("click",() => {
+  if (!confirm("Clear all checked items and reset your progress?")) return;
+  document.querySelectorAll('#gear input[type="checkbox"]').forEach(i => i.checked = false); update();
+});
+document.querySelector("#print").addEventListener("click",() => window.print());
+const buyKey = "wow-forever-protection-warrior-reals-v1";
+let buys = {};
+try { buys = JSON.parse(localStorage.getItem(buyKey) || "{}") || {}; } catch { buys = {}; }
+document.querySelectorAll("[data-buy]").forEach(input => {
+  input.checked = Boolean(buys[input.dataset.buy]);
+  input.addEventListener("change",() => {
+    buys[input.dataset.buy] = input.checked;
+    try { localStorage.setItem(buyKey,JSON.stringify(buys)); } catch {}
+  });
+});
+const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+tabButtons.forEach(button => button.addEventListener("click",() => {
+  tabButtons.forEach(tab => {
+    const selected = tab === button;
+    tab.setAttribute("aria-selected",String(selected));
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+  });
+}));
+update();
+</script>
+</body>
+</html>
