@@ -1,0 +1,12 @@
+name = "blicky-wow-armory"
+compatibility_date = "2026-12-04"
+pages_build_output_dir = "./dist"
+
+[[ratelimits]]
+name = "PIN_LIMITER"
+namespace_id = "60412204"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
