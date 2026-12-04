@@ -181,6 +181,7 @@ function itemIcon(name) {
   const id = itemIds[name];
   const icon = document.createElement("a");
   icon.className = "item-icon";
+  icon.style.setProperty("padding","0","important");
   icon.href = id ? "https://www.wowhead.com/forever/item="+id : "#";
   if (id) { icon.dataset.wowhead = "item="+id; icon.dataset.game = "wow"; icon.dataset.type = "item"; }
   icon.target = "_blank";
