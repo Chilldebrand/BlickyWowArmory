@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a19">
+  <title>Big Squirt — Beast Mastery Hunter Pre-Raid BiS</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101a19;--line:#334743;--text:#eff6ef;--muted:#b1c2ba;--accent:#c99750;--green:#16472e;--green-line:#50b576;--focus:#f2c879}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29413b 0,var(--bg) 58%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:980px;margin:auto;padding:30px 20px 60px}header{padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#253a35,#182321)}h1{margin:4px 0;font-size:clamp(1.65rem,5vw,2.4rem)}h2{margin:28px 0 12px;font-size:1.35rem}.eyebrow{color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.sub,.source-note,.source{color:var(--muted)}.source-note{font-size:.92rem}.source-note a,a{color:#f0c778}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0}.progress-wrap{flex:1 1 260px}.progress-label{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem;margin-bottom:6px}progress{width:100%;height:11px;accent-color:var(--green-line)}button{border:1px solid #64756e;border-radius:9px;padding:9px 13px;background:#24332f;color:var(--text);font:inherit;cursor:pointer}button:hover{background:#31443e}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.slot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#172321}.slot.complete{background:linear-gradient(120deg,var(--green),#183729);border-color:var(--green-line)}.slot h3{display:flex;justify-content:space-between;gap:12px;margin:0;padding:13px 15px;background:#ffffff08;font-size:1.05rem}.status{color:var(--muted);font-size:.78rem}.complete .status{color:#a8efbf}.items{padding:3px 14px 12px}label.item{display:grid;grid-template-columns:22px 27px minmax(0,1fr);align-items:center;gap:9px;padding:10px 2px;border-top:1px solid #ffffff12;cursor:pointer}label.item:first-child{border-top:0}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-line)}.rank{display:grid;place-items:center;width:25px;height:25px;border-radius:6px;background:#31443e;color:#f0c778;font-weight:850;font-size:.78rem}.name{display:block;font-weight:700}.source{display:block;font-size:.87rem}input:checked+span+span .name{color:#b8efc8}.callout,footer{padding:16px;border:1px solid var(--line);border-radius:12px;background:#20312e;color:var(--muted);margin-top:20px}footer{background:#172321;font-size:.9rem}.target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}.target-slot{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#172321}.target-slot h3{margin:0 0 8px;color:var(--accent);font-size:1.02rem}.target-slot p{margin:7px 0;color:var(--muted);font-size:.9rem}@media(max-width:560px){main{padding:16px 12px 40px}header{padding:19px}}
+    @media print{body{background:white;color:#111}header,.slot,.callout,footer,.target-slot{background:white;border-color:#999}.sub,.source-note,.source,.status,.callout,footer,.progress-label,.target-slot p{color:#333}button{display:none}.group{display:block}.slot{break-inside:avoid;margin:8px 0}a{color:#111}}
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">WoW: Forever · Patch 1.60.1 · Level 60 Human</div>
+    <h1>Big Squirt — Beast Mastery Hunter</h1>
+    <div class="sub">Pre-raid checklist · mark any option you obtain. Hit chance target: 8% for PvE; use the hit-friendly alternatives when needed.</div>
+    <p class="source-note">Based on the <a href="https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear" target="_blank" rel="noopener">Wowhead Beast Mastery Hunter BiS guide</a> (updated Dec 1, 2026) and the <a href="https://armorywowforever.com/c/forever/us/pvp/Big-Squirt" target="_blank" rel="noopener">Big Squirt Armory</a>. Item progress saves in this browser.</p>
+  </header>
+  <section class="toolbar" aria-label="Checklist progress and actions"><div class="progress-wrap"><div class="progress-label"><span id="progressText">0 of 14 slots covered</span><span id="itemText">0 items</span></div><progress id="progress" max="14" value="0"></progress></div><button id="reset" type="button">Reset checklist</button><button id="print" type="button">Print checklist</button></section>
+  <div id="gear"></div>
+  <section>
+    <h2>Best dungeon, quest, and crafted targets</h2>
+    <p class="sub">The Wowhead list is a pre-raid DPS setup, prioritizing Agility, hit, crit, and set bonuses. Pair Devilsaur Gauntlets with Devilsaur Leggings for their 2% hit set bonus; preserve 8% total hit as you swap pieces.</p>
+    <div id="targets" class="target-grid"></div>
+  </section>
+  <section>
+    <h2>Upgrade priorities from the Armory</h2>
+    <div class="target-grid">
+      <article class="target-slot"><h3>1 · Legs — biggest clear gap</h3><p><strong>Current:</strong> Infernal Trickster Leggings (item level 50). <strong>Target:</strong> Devilsaur Leggings, paired with Devilsaur Gauntlets, for the strong 2% hit set bonus. If crafting is out of reach, the guide lists Plaguehound Leggings as a strong alternative.</p></article>
+      <article class="target-slot"><h3>2 · Hands — complete the Devilsaur set</h3><p><strong>Current:</strong> Beaststalker's Gloves (item level 59). <strong>Target:</strong> Devilsaur Gauntlets. With the Devilsaur Leggings, this adds the set's 2% hit and is a major gearing priority.</p></article>
+      <article class="target-slot"><h3>3 · Neck and rings — build toward hit cap</h3><p><strong>Current:</strong> Cleansed Vilebranch Medallion and Wrex's Pinky Ring plus Don Julio's Band. <strong>Targets:</strong> Pendant of Celerity or Beads of Ogre Might; Cutthroat's Signet and Tarnished Elven Ring. Check the character sheet after each swap and keep 8% hit.</p></article>
+      <article class="target-slot"><h3>4 · Ranged weapons — keep two choices</h3><p><strong>Current:</strong> Bloodseeker (item level 63, +7 Damage scope). Keep it for multi-target/AoE. For pure single-target bosses, target Eaglehorn Long Bow; the guide notes its faster speed helps proc Deadly Aspects more often.</p></article>
+      <article class="target-slot"><h3>5 · Tier and crafted pieces</h3><p><strong>Current:</strong> Beaststalker's Cap, Bindings, and Boots. The armory shows Beastmaster's Bindings already equipped. Build toward Black Dragonscale Helm and Dawn Armor if crafting is available; quest Beastmaster pieces are accessible alternatives. Beastmaster's Treads also improve pet damage.</p></article>
+    </div>
+  </section>
+  <div class="callout"><strong>Armory snapshot:</strong> Level 60 Human Hunter · Beast Mastery 31/20/0 · 304 Agility · 918 ranged attack power · 13.75% crit. The armory does not expose a current hit percentage in its summary, so verify the 8% hit cap in game before choosing between alternatives.</div>
+  <footer><strong>Note:</strong> This checklist tracks whether each gear category has at least one option checked. Rings and trinkets each have two equipment slots. The Wowhead guide is updated frequently; check the source guide before investing in rare or crafted gear.</footer>
+</main>
+<script>
+const sections=[
+ {title:"Armor",slots:[
+  ["Head",[["Black Dragonscale Helm","BiS · Leatherworking crafted; high stat budget."],["Backwood Helm","Great · Dire Maul quest."],["Beastmaster's Cap","Good · Saving the Best for Last (Ironforge); also a hit option. Equipped · iLvl 62."]]],
+  ["Shoulders",[["Theramore Epaulets","BiS · Theramore Expeditionary Force exalted (Alliance)."],["Darkspear Epaulets","BiS · Darkspear Raiders exalted (Horde)."],["Stratholme Militia Shoulderguard","Good · Stratholme zone drop. Current: Hermit's Pauldron · iLvl 61."]]],
+  ["Back",[["Cape of the Black Baron","BiS · Baron Rivendare, Stratholme."],["Shifting Cloak","Great · Leatherworking crafted."],["Shadow Prowler's Cloak","Good · General Drakkisath, Blackrock Spire. Current: Cloak of the Fleshborer · iLvl 60."]]],
+  ["Chest",[["Dawn Armor","BiS · Leatherworking crafted; strongest crafted priority per guide."],["Beastmaster's Tunic","Good · Saving the Best for Last (Ironforge)."],["Shadowcraft Tunic","Option · General Drakkisath, Blackrock Spire. Current: Ghansurok Hide Tunic · iLvl 61."]]],
+  ["Wrists",[["Marksman Bands","BiS · Dire Maul zone drop."],["Beastmaster's Bindings","Great · Quest. Equipped · iLvl 65."],["Bracers of the Eclipse","Great · Prince Tortheldrin, Dire Maul."]]],
+  ["Hands",[["Devilsaur Gauntlets","BiS · Leatherworking crafted; pair with Devilsaur Leggings for 2% hit."],["Gauntlets of Accuracy","Good · Illyanna Ravenoak, Dire Maul."],["Voone's Vice Grips","Good · Quest, Blackrock Spire. Current: Beaststalker's Gloves · iLvl 59."]]],
+  ["Waist",[["Marksman's Girdle","BiS · Urok Doomhowl, Blackrock Spire."],["Ranger's Belt","Great · Pix Xizzix, 75 Tarnished Undermine Reals."],["Warpwood Binding","Great · Tendris Warpwood, Dire Maul. Current: Sash of the Grand Hunt · iLvl 60."]]],
+  ["Legs",[["Devilsaur Leggings","BiS · Leatherworking crafted; pair with Devilsaur Gauntlets for 2% hit."],["Plaguehound Leggings","Great · Source listed as unknown in the guide."],["Blademaster Leggings","Option · The Beast, Blackrock Spire. Current: Infernal Trickster Leggings · iLvl 50."]]],
+  ["Feet",[["Beastmaster's Treads","BiS · Quest; added pet damage."],["Mongoose Boots","Good · Leatherworking crafted."],["Beaststalker's Boots","Good · Nerub'enkan, Stratholme. Current: Masterwork Boots of the Falcon · iLvl 63."]]]
+ ]},
+ {title:"Jewelry",slots:[
+  ["Neck",[["Pendant of Celerity","BiS · Lord Valthalak, Blackrock Spire."],["Beads of Ogre Might","Great · Falrin's Vendetta, Dire Maul."],["Mark of Fordring","Great · In Dreams questline. Current: Cleansed Vilebranch Medallion · iLvl 51."]]],
+  ["Rings (two slots)",[["Don Julio's Band","BiS · PvP reputation reward. Equipped · iLvl 60."],["Cutthroat's Signet","BiS · Pix Xizzix, 75 Tarnished Undermine Reals."],["Tarnished Elven Ring","Great · Dire Maul zone drop. Alternatives: Blackstone Ring or Channeler's Ring."]]],
+  ["Trinkets (two slots)",[["Blackhand's Breadth","BiS · Blackrock Spire quest. Equipped · iLvl 63."],["Heart of Wyrmthalak","BiS · Overlord Wyrmthalak, Lower Blackrock Spire."],["Highborne Research Tablet","Great · Your Final Reward, Azshara. Other options: Flamebreak Talisman, Behemoth Bones."]]]
+ ]},
+ {title:"Weapons",slots:[
+  ["Two-handed melee",[["Legionite Glaive","BiS · Blacksmithing crafted; guide's top two-hander."],["Beastslayer's Trident","Great · Mapping the Way Forward (Alliance). Equipped · iLvl 62."],["Huntsman's Harpoon","Option · Isalien, Dire Maul."]]],
+  ["Ranged",[["Eaglehorn Long Bow","BiS · Pure single-target; keep for boss fights."],["Bloodseeker","BiS · AoE/multi-target. Equipped · iLvl 63 with +7 Damage scope."],["Deep Jungle Rifle","Great · Thunderhoof, The Shaper's Terrace; AoE option."]]]
+ ]}
+];
+const targets=[
+ ["Crafting targets","Black Dragonscale Helm, Dawn Armor, Devilsaur Gauntlets, Devilsaur Leggings, and Legionite Glaive are crafted. Guide priority: Devilsaur set for its 2% hit, then Dawn Armor and helm."],
+ ["Dungeon and quest runs","Baron Rivendare (Cape of the Black Baron); Urok Doomhowl (Marksman's Girdle); Lord Valthalak (Pendant of Celerity); Dire Maul for Backwood Helm, Marksman Bands, Bracers of the Eclipse, and Beads of Ogre Might."],
+ ["PvP reputation","Don Julio's Band is BiS. The two exalted shoulder choices are faction-specific: Theramore Epaulets for Alliance or Darkspear Epaulets for Horde. The armory identifies Big Squirt as Alliance."],
+ ["Tarnished Undermine Reals","Ranger's Belt (75) is the Hunter belt option from Pix Xizzix. Consider after higher-impact hit/set upgrades; weigh it against Marksman's Girdle from Urok Doomhowl."]
+];
+const root=document.querySelector("#gear"), key="wow-forever-big-squirt-hunter-checklist-v1";let checked={};try{checked=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+let count=0;for(const section of sections){const h=document.createElement("h2");h.textContent=section.title;root.append(h);const grid=document.createElement("div");grid.className="group";root.append(grid);for(const [slot,items] of section.slots){const card=document.createElement("article");card.className="slot";const heading=document.createElement("h3"),title=document.createElement("span"),status=document.createElement("span");title.textContent=slot;status.className="status";heading.append(title,status);card.append(heading);const list=document.createElement("div");list.className="items";items.forEach(([name,source],i)=>{const id=section.title+"|"+slot+"|"+i,label=document.createElement("label"),input=document.createElement("input"),rank=document.createElement("span"),copy=document.createElement("span"),n=document.createElement("span"),s=document.createElement("span"),link=document.createElement("a");count++;label.className="item";input.type="checkbox";input.dataset.id=id;input.checked=Boolean(checked[id]);rank.className="rank";rank.textContent=String.fromCharCode(65+i);n.className="name";n.textContent=name;s.className="source";s.textContent=source;link.href="https://www.wowhead.com/forever/search?q="+encodeURIComponent(name);link.target="_blank";link.rel="noopener";link.append(n);copy.append(link,s);label.append(input,rank,copy);list.append(label)});card.append(list);grid.append(card)}}
+const targetRoot=document.querySelector("#targets");for(const [title,text] of targets){const article=document.createElement("article"),h=document.createElement("h3"),p=document.createElement("p");article.className="target-slot";h.textContent=title;p.textContent=text;article.append(h,p);targetRoot.append(article)}
+function update(){const inputs=[...document.querySelectorAll('#gear input[type="checkbox"]')],slots=document.querySelectorAll(".slot").length;let covered=0;document.querySelectorAll(".slot").forEach(card=>{const has=[...card.querySelectorAll("input")].some(input=>input.checked);card.classList.toggle("complete",has);card.querySelector(".status").textContent=has?"✓ Covered":"Not covered";if(has)covered++});document.querySelector("#progress").max=slots;document.querySelector("#progress").value=covered;document.querySelector("#progressText").textContent=covered+" of "+slots+" slots covered";document.querySelector("#itemText").textContent=inputs.filter(input=>input.checked).length+" of "+count+" items";checked=Object.fromEntries(inputs.filter(input=>input.checked).map(input=>[input.dataset.id,true]));try{localStorage.setItem(key,JSON.stringify(checked))}catch{}}
+document.addEventListener("change",event=>{if(event.target.matches('#gear input[type="checkbox"]'))update()});document.querySelector("#reset").addEventListener("click",()=>{if(!confirm("Clear Big Squirt's checked items and reset progress?"))return;document.querySelectorAll('#gear input[type="checkbox"]').forEach(input=>input.checked=false);update()});document.querySelector("#print").addEventListener("click",()=>window.print());update();
+</script>
+</body>
+</html>
+
