@@ -57,7 +57,7 @@
     input[type=checkbox] { width:18px; height:18px; margin:3px 0 0; accent-color:var(--green-line); cursor:pointer; }
     .rank-letter { display:grid; place-items:center; width:25px; height:25px; border-radius:6px; background:#31443e; color:#f0c778; font-weight:850; font-size:.78rem; }
     .item-icon { display:inline-grid; place-items:center; width:36px; height:36px; overflow:hidden; border:1px solid #53665d; border-radius:7px; background-color:#273631; flex:0 0 auto; }
-    .item-icon img { display:block; width:100%; height:100%; object-fit:cover; }
+    .item-icon img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
     .item-icon:hover { border-color:var(--focus); transform:scale(1.06); }
     .item-icon.fallback { background:linear-gradient(135deg,#394d46,#1c2825); }
     .target-section { margin:18px 0 26px; }
@@ -364,3 +364,4 @@ update();
 </script>
 </body>
 </html>
+
