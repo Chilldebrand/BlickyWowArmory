@@ -194,6 +194,7 @@ function itemIcon(name) {
     image.src = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
     image.alt = "";
     image.loading = "lazy";
+    image.style.cssText = "display:block;width:34px;height:34px;min-width:34px;min-height:34px;max-width:none;max-height:none;object-fit:cover;object-position:center;padding:0;margin:0;";
     image.onerror = () => { icon.classList.add("fallback"); image.remove(); };
     icon.append(image);
     icon.dataset.whIcon = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
