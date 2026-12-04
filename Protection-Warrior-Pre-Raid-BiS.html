@@ -52,6 +52,19 @@
     .status { color:var(--muted); font-size:.78rem; font-weight:600; }
     .complete .status { color:#a8efbf; }
     .items { padding: 3px 14px 12px; }
+    .item-entry { border-top:1px solid #ffffff12; padding:8px 2px; }
+    .item-entry:first-child { border-top:0; }
+    label.item { border:0; padding:2px 0; }
+    .item-actions { margin:5px 0 0 75px; }
+    .remove-button,.restore-button { padding:5px 9px; font-size:.8rem; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .shared-status { margin:12px 0; color:var(--muted); font-size:.9rem; }
+    .shared-status.error { color:#ffb4a9; }
+    .archive { margin-top:20px; padding:16px; border:1px solid var(--line); border-radius:14px; background:#172321; }
+    .archive h2 { margin:0 0 5px; }
+    .archive-slot { margin-top:14px; }
+    .archive-slot h3 { margin:0 0 5px; font-size:1rem; color:var(--accent); }
+    .archive-empty { color:var(--muted); }
     label.item { display:grid; grid-template-columns:22px 28px 36px minmax(0,1fr); align-items:center; gap:9px; padding:10px 2px; border-top:1px solid #ffffff12; cursor:pointer; }
     label.item:first-child { border-top:0; }
     input[type=checkbox] { width:18px; height:18px; margin:3px 0 0; accent-color:var(--green-line); cursor:pointer; }
@@ -95,9 +108,14 @@
     <section class="toolbar" aria-label="Checklist progress and actions">
       <div class="progress-wrap"><div class="progress-label"><span id="progressText">0 of 15 slots covered</span><span id="itemText">0 of 45 items</span></div><progress id="progress" max="15" value="0"></progress></div>
       <button id="reset" type="button">Reset checklist</button>
-      <button id="print" type="button">Print checklist</button>
     </section>
     <div id="gear"></div>
+    <div class="shared-status" id="sharedStatus" role="status" aria-live="polite">Connecting to shared list…</div>
+    <section class="archive" aria-labelledby="archiveHeading">
+      <h2 id="archiveHeading">Archived items</h2>
+      <p class="sub">Removed items stay here and can be restored to their original rank.</p>
+      <div id="archiveList"></div>
+    </section>
     <footer><strong>Tip:</strong> Rings, trinkets, and weapons can use multiple equipment slots in-game. This checklist tracks each gear category as covered when at least one listed option is checked. Tier 0.5 pieces come from the Heroism upgrade questline.</footer>
   </section>
   <section class="tab-panel" id="targetsPanel" role="tabpanel" aria-labelledby="targetsTab" hidden>
@@ -136,18 +154,19 @@
   </section>
 </main>
 <script src="https://wow.zamimg.com/widgets/power.js" defer></script>
+<script src="shared-removals.js"></script>
 <script>
 const itemIds = {
-  "Helm of the Executioner":22411,"Faceguard of Heroism":226869,"Crown of Heroism":226860,
+  "Helm of the Executioner":22411,"Faceguard of Heroism":226869,"Crown of Heroism":226860,"Enchanted Thorium Helm":12620,
   "Pauldrons of Heroism":226867,"Spaulders of Containment":287022,"Ebonsteel Spaulders":12557,
   "Stalwart Cloak":272415,"Howler's Furs":272414,"Arcanoweave Cloak":272411,"Drape of Recovery":272413,"Shifting Cloak":18511,
   "Breastplate of the Chromatic Flight":12895,"Breastplate of Heroism":226862,"Savage Gladiator Chain":11726,
   "Wristguards of Heroism":226865,"Battleborn Armbraces":12936,"Gargantuan Wristguards":280010,
-  "Handguards of Heroism":226870,"Gauntlets of Heroism":226861,"Edgemaster's Handguards":14551,"Reiver Claws":13162,
-  "Valiant's Waistguard":272403,"Girdle of Extracted Answers":276742,"Brigam Girdle":13142,
+  "Handguards of Heroism":226870,"Gauntlets of Heroism":226861,"Edgemaster's Handguards":14551,"Reiver Claws":13162,"Chestguard of Heroism":226872,"Razorsteel Shoulders":20517,"Vambraces of the Sadist":13400,
+  "Valiant's Waistguard":272403,"Girdle of Extracted Answers":276742,"Brigam Girdle":13142,"Waistguard of Heroism":226866,"Felstriker":12590,
   "Handcrafted Mastersmith Leggings":13498,"Sentinel's Plate Legguards":22672,"Legguards of Heroism":226868,"Legplates of Reinforced Crystal":280024,
   "Furbolg Berserker's Boots":287033,"Sabatons of Heroism":226871,"Ribsteel Footguards":13259,"Grimy Metal Boots":18521,
-  "Beads of Ogre Might":22150,"Mark of Fordring":15411,"Horn of Ve'han":275736,
+  "Beads of Ogre Might":22150,"Mark of Fordring":15411,"Horn of Ve'han":275736,"Will of the Martyr":17044,
   "Cutthroat's Signet":272408,"Blackstone Ring":17713,"Magni's Will":12548,"Painweaver Band":13098,
   "Ring of Awareness":272409,"Blessed Band of Light":272407,"Channeler's Ring":272406,
   "Adaptive Combat Assistant":272437,"Weakness Analyzer":272438,"Serenity Field":272439,"Defender's Grip Stabilizer":272440,"Valiant's Waistguard":272403,"Royal Seal of Eldre'Thalas":18466,"Heart of Wyrmthalak":22321,
@@ -158,13 +177,13 @@ const itemIds = {
   "The Lion Horn of Stormwind":14557,"Myrmidon's Signet":2246
 };
 const iconNames = {
-  "Helm of the Executioner":"inv_helmet_01","Faceguard of Heroism":"inv_helmet_02","Crown of Heroism":"inv_helmet_02",
-  "Pauldrons of Heroism":"inv_shoulder_30","Spaulders of Containment":"inv_shoulder_22","Ebonsteel Spaulders":"inv_shoulder_25",
+  "Helm of the Executioner":"inv_helmet_01","Faceguard of Heroism":"inv_helmet_02","Crown of Heroism":"inv_helmet_02","Enchanted Thorium Helm":"inv_helmet_02",
+  "Pauldrons of Heroism":"inv_shoulder_30","Spaulders of Containment":"inv_shoulder_22","Ebonsteel Spaulders":"inv_shoulder_25","Razorsteel Shoulders":"inv_shoulder_16",
   "Stalwart Cloak":"inv_misc_cape_16","Howler's Furs":"inv_misc_cape_10","Arcanoweave Cloak":"inv_misc_cape_05","Drape of Recovery":"inv_misc_cape_06","Shifting Cloak":"inv_misc_cape_20",
   "Breastplate of the Chromatic Flight":"inv_chest_plate09","Breastplate of Heroism":"inv_chest_plate03","Savage Gladiator Chain":"inv_chest_chain_15",
   "Wristguards of Heroism":"inv_bracer_18","Battleborn Armbraces":"inv_bracer_17","Gargantuan Wristguards":"inv_bracer_14",
-  "Handguards of Heroism":"inv_gauntlets_26","Gauntlets of Heroism":"inv_gauntlets_26","Edgemaster's Handguards":"inv_gauntlets_30","Reiver Claws":"inv_gauntlets_29",
-  "Valiant's Waistguard":"inv_belt_33","Girdle of Extracted Answers":"inv_belt_12","Brigam Girdle":"inv_belt_33",
+  "Handguards of Heroism":"inv_gauntlets_26","Gauntlets of Heroism":"inv_gauntlets_26","Edgemaster's Handguards":"inv_gauntlets_30","Reiver Claws":"inv_gauntlets_29","Chestguard of Heroism":"inv_chest_plate03","Vambraces of the Sadist":"inv_bracer_17",
+  "Valiant's Waistguard":"inv_belt_33","Girdle of Extracted Answers":"inv_belt_12","Brigam Girdle":"inv_belt_33","Waistguard of Heroism":"inv_belt_34","Felstriker":"inv_weapon_shortblade_25",
   "Handcrafted Mastersmith Leggings":"inv_pants_04","Sentinel's Plate Legguards":"inv_pants_plate_20","Legguards of Heroism":"inv_pants_04","Legplates of Reinforced Crystal":"inv_pants_plate_01",
   "Furbolg Berserker's Boots":"inv_boots_chain_08","Sabatons of Heroism":"inv_boots_plate_03","Ribsteel Footguards":"inv_boots_plate_08","Grimy Metal Boots":"inv_boots_plate_03",
   "Beads of Ogre Might":"inv_jewelry_amulet_05","Mark of Fordring":"inv_jewelry_talisman_07","Horn of Ve'han":"inv_misc_horn_03",
@@ -231,54 +250,105 @@ vendorItems.forEach((item,i) => {
 vendorRoot.append(vendorList);
 const sections = [
   {title:"Armor", slots:[
-    ["Head", [["Helm of the Executioner","Baron Rivendare, Stratholme (Undead side)."],["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."]]],
-    ["Shoulders", [["Pauldrons of Heroism","Tier 0.5 Heroism questline."],["Spaulders of Containment","Alcaz Prison (guide's offensive BiS alternative)."],["Ebonsteel Spaulders","Princess Moira Bronzebeard, Blackrock Depths."]]],
-    ["Back", [["Stalwart Cloak","Buy with 75 Tarnished Undermine Real."],["Howler's Furs","Buy with 75 Tarnished Undermine Real (offensive alternative)."],["Shifting Cloak","Leatherworking (crafted)."]]],
-    ["Chest", [["Breastplate of the Chromatic Flight","Complete the item quest; Chromatic Carapace drops from Gyth, Upper Blackrock Spire (Rend event). Very rare."],["Breastplate of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Savage Gladiator Chain","Gorosh the Dervish, Blackrock Depths (Arena)."]]],
-    ["Wrists", [["Wristguards of Heroism","Tier 0.5 Heroism questline."],["Battleborn Armbraces","Warchief Rend Blackhand, Upper Blackrock Spire (offensive alternative)."],["Gargantuan Wristguards","Titanosaur (world boss)."]]],
-    ["Hands", [["Handguards of Heroism","Tier 0.5 Heroism questline."],["Gauntlets of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Edgemaster's Handguards","World BOE; Auction House or world drop (offensive alternative)."]]],
-    ["Waist", [["Valiant's Waistguard","Buy with 100 Tarnished Undermine Real."],["Girdle of Extracted Answers","The Questioner, Alcaz Prison (offensive alternative)."],["Brigam Girdle","General Drakkisath, Upper Blackrock Spire."]]],
-    ["Legs", [["Handcrafted Mastersmith Leggings","Goraluk Anvilcrack, Upper Blackrock Spire."],["Sentinel's Plate Legguards","Exalted with Silverwing Sentinels (Warsong Gulch reputation)."],["Legguards of Heroism","Tier 0.5 Heroism questline."]]],
-    ["Feet", [["Furbolg Berserker's Boots","Blackmaw Hold trash; BOE, also available on the Auction House."],["Sabatons of Heroism","Tier 0.5 Heroism questline."],["Ribsteel Footguards","Urok Doomhowl, Lower Blackrock Spire (Ommok's head event)."]]]
+    ["Head", [["Helm of the Executioner","Baron Rivendare, Stratholme (Undead side)."],["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."],["Enchanted Thorium Helm","Blacksmithing (crafted)."]]],
+    ["Shoulders", [["Pauldrons of Heroism","Tier 0.5 Heroism questline."],["Spaulders of Containment","Alcaz Prison (guide's offensive BiS alternative)."],["Ebonsteel Spaulders","Princess Moira Bronzebeard, Blackrock Depths."],["Razorsteel Shoulders","Voodoo Feathers (quest reward)."]]],
+    ["Back", [["Stalwart Cloak","Buy with 75 Tarnished Undermine Real."],["Howler's Furs","Buy with 75 Tarnished Undermine Real (offensive alternative)."],["Shifting Cloak","Leatherworking (crafted)."],["Stoneskin Gargoyle Cape","Stonespine, Stratholme (Undead side)."],["Cloak of the Tidemistress","Tidemistress Ca'zass."]]],
+    ["Chest", [["Breastplate of the Chromatic Flight","Complete the item quest; Chromatic Carapace drops from Gyth, Upper Blackrock Spire (Rend event). Very rare."],["Breastplate of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Savage Gladiator Chain","Gorosh the Dervish, Blackrock Depths (Arena)."],["Chestguard of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Wrists", [["Wristguards of Heroism","Tier 0.5 Heroism questline."],["Battleborn Armbraces","Warchief Rend Blackhand, Upper Blackrock Spire (offensive alternative)."],["Gargantuan Wristguards","Titanosaur (world boss)."],["Vambraces of the Sadist","Timmy the Cruel, Stratholme (Undead side)."]]],
+    ["Hands", [["Handguards of Heroism","Tier 0.5 Heroism questline."],["Gauntlets of Heroism","Tier 0.5 Heroism questline (offensive alternative)."],["Edgemaster's Handguards","World BOE; Auction House or world drop (offensive alternative)."],["Reiver Claws","Overlord Wyrmthalak, Lower Blackrock Spire."]]],
+    ["Waist", [["Valiant's Waistguard","Buy with 100 Tarnished Undermine Real."],["Girdle of Extracted Answers","The Questioner, Alcaz Prison (offensive alternative)."],["Brigam Girdle","General Drakkisath, Upper Blackrock Spire."],["Waistguard of Heroism","Tier 0.5 Heroism questline."]]],
+    ["Legs", [["Handcrafted Mastersmith Leggings","Goraluk Anvilcrack, Upper Blackrock Spire."],["Sentinel's Plate Legguards","Exalted with Silverwing Sentinels (Warsong Gulch reputation)."],["Legguards of Heroism","Tier 0.5 Heroism questline."],["Legplates of Reinforced Crystal","Nanaya."]]],
+    ["Feet", [["Furbolg Berserker's Boots","Blackmaw Hold trash; BOE, also available on the Auction House."],["Sabatons of Heroism","Tier 0.5 Heroism questline."],["Ribsteel Footguards","Urok Doomhowl, Lower Blackrock Spire (Ommok's head event)."],["Grimy Metal Boots","King Gordok, Dire Maul North."]]]
   ]},
   {title:"Jewelry", slots:[
-    ["Neck", [["Beads of Ogre Might","Falrin's Vendetta quest."],["Mark of Fordring","In Dreams questline; conflicts with Ornate Adamantium Breastplate."],["Horn of Ve'han","Work Well Done quest."]]],
-    ["Rings (two slots)", [["Cutthroat's Signet","Buy with 75 Tarnished Undermine Real."],["Blackstone Ring","Princess Theradras, Maraudon."],["Magni's Will","The Princess's Surprise quest."]]],
-    ["Trinkets (two slots)", [["Adaptive Combat Assistant","Buy with 125 Tarnished Undermine Real."],["Royal Seal of Eldre'Thalas","Complete the Codex of Defense quest."],["Heart of Wyrmthalak","Overlord Wyrmthalak, Lower Blackrock Spire."]]]
+    ["Neck", [["Beads of Ogre Might","Falrin's Vendetta quest."],["Mark of Fordring","In Dreams questline; conflicts with Ornate Adamantium Breastplate."],["Horn of Ve'han","Work Well Done quest."],["Will of the Martyr","Aurius' Reckoning quest."]]],
+    ["Rings (two slots)", [["Cutthroat's Signet","Buy with 75 Tarnished Undermine Real."],["Blackstone Ring","Princess Theradras, Maraudon."],["Magni's Will","The Princess's Surprise quest."],["Painweaver Band","General Drakkisath, Upper Blackrock Spire."],["Myrmidon's Signet","World BOE; Auction House or world drop."]]],
+    ["Trinkets (two slots)", [["Adaptive Combat Assistant","Buy with 125 Tarnished Undermine Real."],["Royal Seal of Eldre'Thalas","Complete the Codex of Defense quest."],["Heart of Wyrmthalak","Overlord Wyrmthalak, Lower Blackrock Spire."],["Defender's Grip Stabilizer","Buy with 125 Tarnished Undermine Real."],["The Lion Horn of Stormwind","World BOE; Auction House or world drop."]]]
   ]},
   {title:"Weapons", slots:[
-    ["One-handed weapon", [["Ironfoe","Emperor Dagran Thaurissan, Blackrock Depths."],["Iceblade Hacker","Ras Frostwhisper, Scholomance."],["Persuader","Blacksmithing (crafted)."]]],
-    ["Shield", [["The Immovable Object","Exalted with Stormpike Guard (Alterac Valley)."],["Blackskull Shield","World BOE; Auction House or world drop (offensive alternative)."],["Intricately Runed Shield","Ras Frostwhisper, Scholomance."]]],
-    ["Ranged", [["Satyr's Bow","Zevrim Thornhoof, Dire Maul East."],["Deep Jungle Rifle","Thunderhoof (world boss)."],["Bloodseeker","Reward for Hero of the Stormpike (Alterac Valley)."]]]
+    ["One-handed weapon", [["Ironfoe","Emperor Dagran Thaurissan, Blackrock Depths."],["Iceblade Hacker","Ras Frostwhisper, Scholomance."],["Persuader","Blacksmithing (crafted)."],["Felstriker","Warchief Rend Blackhand, Upper Blackrock Spire."]]],
+    ["Shield", [["The Immovable Object","Exalted with Stormpike Guard (Alterac Valley)."],["Blackskull Shield","World BOE; Auction House or world drop (offensive alternative)."],["Intricately Runed Shield","Ras Frostwhisper, Scholomance."],["Draconian Deflector","General Drakkisath, Upper Blackrock Spire."]]],
+    ["Ranged", [["Satyr's Bow","Zevrim Thornhoof, Dire Maul East."],["Deep Jungle Rifle","Thunderhoof (world boss)."],["Bloodseeker","Reward for Hero of the Stormpike (Alterac Valley)."],["Blackcrow","Shadow Hunter Vosh'gajin, Lower Blackrock Spire."],["Gorewood Bow","The Scarlet Oracle, Demetria."]]]
   ]}
 ];
 const root = document.querySelector("#gear");
 const key = "wow-forever-protection-warrior-checklist-v1";
+const characterKey = "protection-warrior-blicky-bambino";
 let checked = {};
 try { checked = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch { checked = {}; }
-let itemCount = 0;
-for (const section of sections) {
-  const h = document.createElement("h2"); h.textContent = section.title; root.append(h);
-  const grid = document.createElement("div"); grid.className = "group"; root.append(grid);
-  for (const [slotName, items] of section.slots) {
-    const card = document.createElement("article"); card.className = "slot"; card.dataset.slot = slotName;
-    const heading = document.createElement("h3");
-    const title = document.createElement("span"); title.textContent = slotName;
-    const status = document.createElement("span"); status.className = "status";
-    heading.append(title,status); card.append(heading);
-    const list = document.createElement("div"); list.className = "items";
-    items.forEach(([name,source],i) => {
-      const id = section.title+"|"+slotName+"|"+i; itemCount++;
-      const label = document.createElement("label"); label.className = "item";
-      const input = document.createElement("input"); input.type = "checkbox"; input.checked = Boolean(checked[id]); input.dataset.id = id;
-      const rank = document.createElement("span"); rank.className = "rank-letter"; rank.textContent = String.fromCharCode(65+i); rank.setAttribute("aria-label","Option "+String.fromCharCode(65+i));
-      const copy = document.createElement("span"); const n = document.createElement("span"); n.className = "name"; n.textContent = name;
-      const s = document.createElement("span"); s.className = "source"; s.textContent = source;
-      copy.append(n,s); label.append(input,rank,itemIcon(name),copy); list.append(label);
-    });
-    card.append(list); grid.append(card);
-  }
+function itemKey(sectionName,slotName,name) { return (sectionName+"-"+slotName+"-"+name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+for (const section of sections) for (const [slotName,items] of section.slots) items.forEach(([name],i) => {
+  const legacy = section.title+"|"+slotName+"|"+i, stable = itemKey(section.title,slotName,name);
+  if (checked[legacy] && !checked[stable]) checked[stable] = true;
+  delete checked[legacy];
+});
+let removedItems = new Set(), sharedStatus = "loading", itemCount = 0, unsubscribeShared = function () {};
+const archiveRoot = document.querySelector("#archiveList"), statusRoot = document.querySelector("#sharedStatus");
+function update() {
+  const inputs = [...document.querySelectorAll('#gear input[type="checkbox"]')]; let covered = 0;
+  document.querySelectorAll(".slot").forEach(card => {
+    const has = [...card.querySelectorAll("input")].some(input => input.checked);
+    card.classList.toggle("complete",has); card.querySelector(".status").textContent = has ? "✓ Covered" : "Not covered"; if (has) covered++;
+  });
+  const owned = inputs.filter(input => input.checked).length;
+  document.querySelector("#progress").value = covered;
+  document.querySelector("#progressText").textContent = covered+" of 15 slots covered";
+  document.querySelector("#itemText").textContent = owned+" of "+itemCount+" visible items";
+  try { localStorage.setItem(key,JSON.stringify(checked)); } catch {}
 }
+function renderChecklist() {
+  root.replaceChildren(); archiveRoot.replaceChildren(); itemCount = 0; const archivedGroups = [];
+  for (const section of sections) {
+    const h = document.createElement("h2"); h.textContent = section.title; root.append(h);
+    const grid = document.createElement("div"); grid.className = "group"; root.append(grid);
+    for (const [slotName,items] of section.slots) {
+      const card = document.createElement("article"); card.className = "slot"; card.dataset.slot = slotName;
+      const heading = document.createElement("h3"), title = document.createElement("span"), status = document.createElement("span");
+      title.textContent = slotName; status.className = "status"; heading.append(title,status); card.append(heading);
+      const list = document.createElement("div"); list.className = "items";
+      const active = items.map((item,index)=>({item,index})).filter(({item})=>!removedItems.has(itemKey(section.title,slotName,item[0])));
+      active.slice(0,3).forEach(({item},rankIndex) => {
+        const [name,source] = item, id = itemKey(section.title,slotName,name); itemCount++;
+        const entry = document.createElement("div"); entry.className = "item-entry";
+        const label = document.createElement("label"); label.className = "item";
+        const input = document.createElement("input"); input.type = "checkbox"; input.checked = Boolean(checked[id]); input.dataset.id = id;
+        const rank = document.createElement("span"); rank.className = "rank-letter"; rank.textContent = String.fromCharCode(65+rankIndex); rank.setAttribute("aria-label","Option "+String.fromCharCode(65+rankIndex));
+        const copy = document.createElement("span"), nameEl = document.createElement("span"), sourceEl = document.createElement("span");
+        nameEl.className = "name"; nameEl.textContent = name; sourceEl.className = "source"; sourceEl.textContent = source; copy.append(nameEl,sourceEl);
+        label.append(input,rank,itemIcon(name),copy);
+        const actions = document.createElement("div"); actions.className = "item-actions";
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-button"; remove.dataset.remove = id; remove.textContent = "Remove from list"; remove.disabled = sharedStatus !== "ready";
+        actions.append(remove); entry.append(label,actions); list.append(entry);
+      });
+      card.append(list); grid.append(card);
+      const archived = items.map((item,index)=>({item,index})).filter(({item})=>removedItems.has(itemKey(section.title,slotName,item[0])));
+      if (archived.length) archivedGroups.push({section:section.title,slot:slotName,items:archived});
+    }
+  }
+  for (const group of archivedGroups) {
+    const section = document.createElement("section"); section.className = "archive-slot";
+    const heading = document.createElement("h3"); heading.textContent = group.section+" · "+group.slot; section.append(heading);
+    group.items.forEach(({item,index}) => {
+      const [name,source] = item, row = document.createElement("div"), label = document.createElement("label"); row.className = "item-entry"; label.className = "item";
+      const spacer = document.createElement("span"), rank = document.createElement("span"), copy = document.createElement("span"), nameEl = document.createElement("span"), sourceEl = document.createElement("span");
+      rank.className = "rank-letter"; rank.textContent = String.fromCharCode(65+index); nameEl.className = "name"; nameEl.textContent = name; sourceEl.className = "source"; sourceEl.textContent = source; copy.append(nameEl,sourceEl); label.append(spacer,rank,itemIcon(name),copy);
+      const actions = document.createElement("div"); actions.className = "item-actions"; const restore = document.createElement("button"); restore.type = "button"; restore.className = "restore-button"; restore.dataset.restore = itemKey(group.section,group.slot,name); restore.textContent = "Restore to list"; restore.disabled = sharedStatus !== "ready"; actions.append(restore); row.append(label,actions); section.append(row);
+    });
+    archiveRoot.append(section);
+  }
+  if (!archivedGroups.length) { const empty = document.createElement("p"); empty.className = "archive-empty"; empty.textContent = "No archived items."; archiveRoot.append(empty); }
+  update();
+}
+function showSharedStatus(status,error) {
+  sharedStatus = status;
+  const text = {loading:"Loading shared removals… The list may change when loading finishes.",ready:"Shared list connected. Changes appear for everyone.",unconfigured:"Shared storage is not configured. See README.md; remove and restore are disabled.",offline:"Shared list connection lost. Reconnect to make changes.",error:"Could not load or save the shared list. Check the protected site setup and try again."};
+  statusRoot.replaceChildren(); const message=document.createElement("span"); message.textContent=(text[status]||text.error)+(error?" "+error.message:""); statusRoot.append(message);
+  statusRoot.classList.toggle("error",status === "error" || status === "offline");
+  if(status === "error" || status === "offline"){const retry=document.createElement("button");retry.type="button";retry.dataset.reconnect="true";retry.textContent="Reconnect";retry.style.marginLeft="10px";statusRoot.append(retry)}
+  renderChecklist();
+}
+function connectSharedList(){unsubscribeShared();unsubscribeShared=window.WowSharedRemovals.subscribe(characterKey,data=>{removedItems=new Set(Object.entries(data||{}).filter(([,value])=>value===true).map(([id])=>id));renderChecklist()},showSharedStatus)}
+statusRoot.addEventListener("click",event=>{if(event.target.closest("[data-reconnect]"))connectSharedList()});
 const targetSections = [
   {title:"Armor",slots:[
     ["Head",[["Helm of the Executioner","Baron Rivendare · Stratholme (Undead)."],["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."]]],
@@ -322,28 +392,29 @@ for (const section of targetSections) {
   }
   sectionEl.append(grid); targetRoot.append(sectionEl);
 }
-function update() {
-  const inputs = [...document.querySelectorAll('#gear input[type="checkbox"]')];
-  let covered = 0;
-  document.querySelectorAll(".slot").forEach(card => {
-    const has = [...card.querySelectorAll("input")].some(input => input.checked);
-    card.classList.toggle("complete",has);
-    card.querySelector(".status").textContent = has ? "✓ Covered" : "Not covered";
-    if (has) covered++;
-  });
-  const owned = inputs.filter(i => i.checked).length;
-  document.querySelector("#progress").value = covered;
-  document.querySelector("#progressText").textContent = covered+" of 15 slots covered";
-  document.querySelector("#itemText").textContent = owned+" of "+itemCount+" items";
-  checked = Object.fromEntries(inputs.filter(i => i.checked).map(i => [i.dataset.id,true]));
-  try { localStorage.setItem(key,JSON.stringify(checked)); } catch {}
-}
-document.addEventListener("change",e => { if (e.target.matches('#gear input[type="checkbox"]')) update(); });
+document.addEventListener("change",e => {
+  if (e.target.matches('#gear input[type="checkbox"]')) { checked[e.target.dataset.id] = e.target.checked; update(); }
+});
+document.addEventListener("click",async e => {
+  const remove = e.target.closest("[data-remove]"), restore = e.target.closest("[data-restore]");
+  if (!remove && !restore) return;
+  const button = remove || restore, id = button.dataset.remove || button.dataset.restore;
+  if (sharedStatus !== "ready") return;
+  button.disabled = true;
+  try {
+    await window.WowSharedRemovals.setRemoved(characterKey,id,Boolean(remove));
+    if (remove) removedItems.add(id); else removedItems.delete(id);
+  }
+  catch (error) { showSharedStatus("error",error); }
+  finally { renderChecklist(); }
+});
 document.querySelector("#reset").addEventListener("click",() => {
   if (!confirm("Clear all checked items and reset your progress?")) return;
-  document.querySelectorAll('#gear input[type="checkbox"]').forEach(i => i.checked = false); update();
+  checked = {};
+  try { localStorage.setItem(key,JSON.stringify(checked)); } catch {}
+  renderChecklist();
 });
-document.querySelector("#print").addEventListener("click",() => window.print());
+connectSharedList();
 const buyKey = "wow-forever-protection-warrior-reals-v1";
 let buys = {};
 try { buys = JSON.parse(localStorage.getItem(buyKey) || "{}") || {}; } catch { buys = {}; }
