@@ -1,50 +1,22 @@
-# Protected-site setup
+# Supabase setup
 
-This connects the BIS dashboard to a shared Supabase table while requiring one shared six-digit group key to enter. Friends do not make accounts. The PIN and Supabase secret stay in Cloudflare, not in the website code.
+The BIS dashboard stays on public GitHub Pages. It uses Supabase directly for shared Remove/Restore actions, with no PIN or sign-in. Checklist ownership marks remain in each visitor's browser.
 
-## 1. Create the locked Supabase table
+## Database table and policies
 
-1. In the Supabase project, open **SQL Editor** and choose **New query**.
-2. Open [`supabase-schema.sql`](../supabase-schema.sql) in this repository and paste all of it into the editor.
-3. Review that it enables Row Level Security and revokes table access from `anon` and `authenticated` without adding public policies.
-4. Click **Run**. Do not use an older draft that grants public access.
+The project uses `wow_bis_removed_items`, which stores only a character key and an item key. Row Level Security is enabled. Anonymous visitors can read, add, and delete rows only for the four character guides listed in [`supabase-schema.sql`](../supabase-schema.sql). No update permission or access to other tables is granted.
 
-The server-side Cloudflare function uses the Supabase Secret key to access the checklist table. The browser never receives that key or a direct database credential.
+In Supabase, open **SQL Editor**, paste the complete contents of `supabase-schema.sql`, then run it. The script is safe to rerun: it recreates the three scoped policies and leaves existing checklist rows intact.
 
-## 2. Create the Cloudflare Pages site
+## Public project settings
 
-1. Sign in to [Cloudflare](https://dash.cloudflare.com/) and open **Workers & Pages**.
-2. Choose **Create application → Pages → Connect to Git** and select `Chilldebrand/BlickyWowArmory`.
-3. Set the production branch to `main`, build command to `bash ./build.sh`, and build output directory to `dist`.
-4. Keep the repository public as requested. Cloudflare Pages Functions in `functions/` protect requests to the deployed site.
-5. Create the Pages project and let its first deployment finish. The page will fail closed until its secrets are configured.
+`supabase-config.js` contains the project URL and the `sb_publishable_...` key. The publishable key is designed for browser use; the RLS rules limit its database access. The repository is public, so do not put a Supabase Secret key, legacy `service_role` key, or database password in this file or any other site source.
 
-## 3. Add Cloudflare variables and secrets
+When switching Supabase projects, update those two values in `supabase-config.js`, commit the file, and let GitHub Pages publish. The HTML guides load this configuration before `shared-removals.js`.
 
-In the Cloudflare Pages project, open **Settings → Variables and Secrets**. Set the same values for **Production** (and **Preview** only if you want preview builds protected too):
+## Check the connection
 
-| Name | Type | Value |
-| --- | --- | --- |
-| `SUPABASE_URL` | Variable | The project URL, for example `https://your-project.supabase.co` |
-| `SUPABASE_SECRET_KEY` | Secret | Supabase **Secret key** (`sb_secret_...`), or legacy `service_role` key |
-| `ACCESS_PIN` | Secret | A six-digit key you choose and share privately with the friend group |
-| `SESSION_SIGNING_SECRET` | Secret | A randomly generated secret with at least 32 characters |
+Open a character guide. Its status should say **Shared list connected**. Removing an item should archive it and promote the next ranked candidate; restoring it should return it to its original rank. Changes should appear for other visitors after the guide's normal polling interval.
 
-Do not paste secret values into GitHub, source files, chat, or the public Publishable key field. Save the bindings and redeploy. The `PIN_LIMITER` binding is declared in `wrangler.toml` and allows five attempts per IP per minute.
-
-## 4. Check the protected Cloudflare URL
-
-1. Open the Cloudflare Pages production URL. It should show a six-digit key screen.
-2. Enter the key you stored as `ACCESS_PIN`. The dashboard should open and show **Shared list connected**.
-3. Use **Lock site** to end the session; reloading should return to the key screen.
-4. Test a remove and restore on each character page. The change should appear for another unlocked visitor after the normal polling interval.
-5. Confirm direct unauthenticated calls to the Supabase table are denied by RLS.
-
-## 5. Disable the old public Pages deployment
-
-Only after the Cloudflare site and the protected checklist functions are verified, open the GitHub repository's **Settings → Pages** and disable GitHub Pages. Share the Cloudflare Pages URL with the group instead of the old `github.io` URL. This prevents the prior public deployment from bypassing the key screen.
-
-## How the gate works
-
-Cloudflare checks the key on the server and stores a signed, HTTP-only cookie for seven days. The browser calls only `/api/removals`; Cloudflare verifies the cookie and then performs the narrow Supabase table operation. Static site pages are also behind the PIN screen. The repository source remains public, as requested, but its browser code contains no PIN or Supabase Secret key.
+The site and removal list are public. Anyone who can reach the site can add or restore removals for these four characters; there is no editor identity or per-person edit history. Supabase RLS restricts this public access to the one removal table and the allowed character keys.
 
