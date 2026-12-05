@@ -14,7 +14,6 @@
     h1 { margin:0; font-size:clamp(1.5rem,4vw,2rem); }
     label { display:flex; align-items:center; gap:10px; color:var(--muted); font-weight:650; }
     select { min-width:220px; padding:10px 36px 10px 12px; border:1px solid #64756e; border-radius:9px; background:#24332f; color:var(--text); font:inherit; }
-    #lockButton { padding:10px 14px; border:1px solid #64756e; border-radius:9px; background:#24332f; color:var(--text); font:inherit; cursor:pointer; }
     select:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
     iframe { display:block; width:100%; height:calc(100vh - 155px); min-height:760px; border:1px solid var(--line); border-radius:16px; background:#101a19; }
     @media(max-width:560px) { main{padding:12px} header{padding:17px} label{width:100%;justify-content:space-between} select{min-width:0;flex:1} iframe{height:calc(100vh - 170px);min-height:700px} }
@@ -30,7 +29,6 @@
         <option value="Big-Squirt-Beast-Mastery-Hunter-BiS.html">Big Squirt — Beast Mastery Hunter</option>
       </select>
     </label>
-    <button id="lockButton" type="button">Lock site</button>
   </header>
   <iframe id="guide" title="Selected character BIS guide"></iframe>
 </main>
@@ -47,15 +45,6 @@ function loadCharacter() {
   try { localStorage.setItem(storageKey, select.value); } catch {}
 }
 select.addEventListener("change", loadCharacter);
-document.querySelector("#lockButton").addEventListener("click", async () => {
-  try {
-    const response = await fetch("/api/logout", { method: "POST" });
-    if (!response.ok) throw new Error("Could not lock the site.");
-    location.reload();
-  } catch {
-    alert("Could not lock the site right now. Try again.");
-  }
-});
 loadCharacter();
 </script>
 </body>
