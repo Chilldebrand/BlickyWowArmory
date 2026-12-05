@@ -1,22 +1,18 @@
 # West Blue Bell BIS Guides
 
-Static browser dashboard for the friend group's WoW: Forever pre-raid gear guides. The site asks for one shared six-digit group key; friends do not create accounts. After unlocking, the dashboard lets visitors switch characters, mark owned gear locally, and manage the shared archived recommendations.
+Static browser dashboard for the friend group's WoW: Forever gear guides. Visitors can switch characters, mark gear owned in their browser, and edit each character's shared archived gear list without signing in.
 
-Each guide keeps its full ranked recommendations in its HTML page. Shared removals are stored in Supabase. The browser talks only to same-origin Cloudflare Pages Functions; those server functions validate the PIN session and proxy a limited set of operations to Supabase. The Supabase table has no public `anon` or `authenticated` access.
+Each guide keeps its ranked gear recommendations in its HTML page. Shared removals are stored in Supabase; ownership checkmarks remain local to each browser. The public Supabase publishable key is used by the static GitHub Pages site. Row Level Security limits anonymous access to the `wow_bis_removed_items` table and four approved character keys.
 
-## Set up the protected site
+## Shared checklist setup
 
-Follow the [protected-site setup guide](docs/SUPABASE_SETUP.md). It covers creating the locked Supabase table, deploying the repository through Cloudflare Pages, and setting secrets directly in Cloudflare.
+See [Supabase setup](docs/SUPABASE_SETUP.md) for the SQL schema, public key configuration, and verification steps. The public site and repository have no PIN or sign-in. Anyone with the public site can edit or restore shared removals; no other Supabase tables or character IDs are granted access.
 
-The six-digit key and Supabase secret key are stored as Cloudflare secrets, never in this repository. The PIN gate allows five attempts per IP per minute and creates a signed seven-day browser session. Friends share the same key; there are no individual accounts or per-person edit history.
-
-## Repository and site privacy
-
-The GitHub repository stays public as previously requested, so its source files and item lists can still be read on GitHub. The deployed site and its live shared-removal data are gated. GitHub Pages must be disabled after the protected Cloudflare Pages deployment is verified, so the old public site URL does not bypass the PIN screen.
+The publishable key is safe for public code only because the database policies constrain its access. Never put a Supabase Secret key or database password in this repository.
 
 ## Add another character
 
-Add the character's ranked gear catalog to a new guide page, copy the shared checklist and archive rendering pattern from an existing guide, include `shared-removals.js` before the checklist code, assign a unique lowercase `characterKey`, and add that key to the server allowlist in `functions/api/removals.js`. Keep the full ranked alternatives in the catalog so a removed entry can promote the next candidate. Add the guide to the selector in `index.html` and copy it in `build.sh`.
+Add the character's ranked gear catalog to a new guide page, copy the shared checklist and archive rendering pattern from an existing guide, include `supabase-config.js` and `shared-removals.js` before the checklist code, and assign a unique lowercase `characterKey`. Add the new character key to the allowed list in `supabase-schema.sql` before granting access. Keep ranked fallback items in the catalog so removing an item can promote the next candidate. Add the guide to the selector in `index.html` and copy it in `build.sh`. Cheddar Wapp has separate Restoration and Balance Druid entries.
 
 Item links and Wowhead tooltips require an internet connection.
 
