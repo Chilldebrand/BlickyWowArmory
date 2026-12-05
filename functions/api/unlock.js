@@ -24,7 +24,6 @@ async function consumeAttempt(env, ip) {
       method: "POST",
       headers: {
         "apikey": env.SUPABASE_SECRET_KEY,
-        "Authorization": `Bearer ${env.SUPABASE_SECRET_KEY}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ p_client_key: clientKey })
