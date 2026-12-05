@@ -1,6 +1,8 @@
 const allowedCharacters = new Set([
   "protection-warrior-blicky-bambino",
-  "beast-mastery-hunter-big-squirt"
+  "beast-mastery-hunter-big-squirt",
+  "balance-druid-cheddar-wapp",
+  "restoration-druid-cheddar-wapp"
 ]);
 const itemKeyPattern = /^[a-z0-9-]{1,180}$/;
 const tableName = "wow_bis_removed_items";
