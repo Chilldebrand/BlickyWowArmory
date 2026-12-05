@@ -71,9 +71,6 @@
     ["blackmaw hold", "Blackmaw Hold"],
     ["alcaz prison", "Alcaz Prison"],
     ["temple of atal'hakkar", "Temple of Atal'Hakkar"],
-    ["alterac valley", "Alterac Valley"],
-    ["warsong gulch", "Warsong Gulch"],
-    ["arathi basin", "Arathi Basin"],
     ["zul'guru", "Zul'Gurub"],
     ["ahn'qiraj", "Ahn'Qiraj"]
   ];
@@ -84,6 +81,18 @@
       return {key:"quest:tier05", name:"Tier 0.5 Heroism questline", kind:"Questline", repeatable:false};
     if (/pix xizzix|tarnished undermine real/.test(lower))
       return {key:"vendor:pix-xizzix", name:"Booty Bay — Pix Xizzix", kind:"Vendor purchase", repeatable:false};
+    for (const battleground of ["alterac valley", "warsong gulch", "arathi basin"]) {
+      if (lower.includes(battleground)) {
+        const name = battleground.replace(/\b\w/g, letter => letter.toUpperCase());
+        const reputation = /reputation|exalted|honored/.test(lower);
+        return {
+          key:"battleground:"+battleground+(reputation?":reputation":""),
+          name:name+(reputation?" reputation":" battleground"),
+          kind:reputation?"Reputation activity":"Battleground activity",
+          repeatable:true
+        };
+      }
+    }
     for (const [needle, name] of locations) {
       if (lower.includes(needle)) return {key:"instance:"+name.toLowerCase(), name, kind:"Dungeon / instance", repeatable:true};
     }
