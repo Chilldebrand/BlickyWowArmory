@@ -88,7 +88,9 @@
     footer { margin-top:30px; padding:18px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:.9rem; background:#172321; }
     @media (max-width:560px) { main{padding:18px 12px 40px} header{padding:20px} }
     @media print { :root{color-scheme:light} body{background:white;color:#111} header,.slot,footer,.rank-card,.callout{background:white;border-color:#999;box-shadow:none} .sub,.source,.source-note,.status,footer,.progress-label,.rank-card p,.callout{color:#333} button,.tabs{display:none} .group{display:block}.slot,.rank-card{break-inside:avoid;margin:8px 0} a{color:#111} }
-  </style>
+  
+    .enchant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin:16px 0}.enchant-slot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#172321;transition:background .2s,border-color .2s}.enchant-slot.complete{background:linear-gradient(120deg,var(--green),#183729);border-color:var(--green-line)}.enchant-slot h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:13px 15px;background:#ffffff08;font-size:1.02rem}.enchant-picks{padding:3px 14px 12px}.enchant-pick{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:9px;padding:10px 2px;border-top:1px solid #ffffff12;cursor:pointer}.enchant-pick:first-child{border-top:0}.enchant-check{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green-line)}.enchant-name{display:block;font-weight:750}.enchant-note{display:block;color:var(--muted);font-size:.88rem}.enchant-link{color:#f0c778}.enchant-progress{margin:14px 0 6px;color:var(--muted);font-size:.9rem}
+</style>
 </head>
 <body>
 <main>
@@ -103,7 +105,8 @@
     <button class="tab-button" id="targetsTab" role="tab" aria-selected="false" aria-controls="targetsPanel" type="button">Dungeon &amp; Quest Targets</button>
     <button class="tab-button" id="boeTab" role="tab" aria-selected="false" aria-controls="boePanel" type="button">BOE Upgrades</button>
     <button class="tab-button" id="sealsTab" role="tab" aria-selected="false" aria-controls="sealsPanel" type="button">Booty Bay Reals</button>
-  </nav>
+      <button class="tab-button" id="enchantsTab" role="tab" aria-selected="false" aria-controls="enchantsPanel" type="button">Enchant Checklist</button>
+</nav>
   <section class="tab-panel" id="checklistPanel" role="tabpanel" aria-labelledby="gearTab">
     <section class="toolbar" aria-label="Checklist progress and actions">
       <div class="progress-wrap"><div class="progress-label"><span id="progressText">0 of 15 slots covered</span><span id="itemText">0 of 45 items</span></div><progress id="progress" max="15" value="0"></progress></div>
@@ -152,6 +155,15 @@
     <div class="callout"><strong>Vendor scope:</strong> Pix also sells class-specific belts and relics for other classes. Valiant’s Waistguard is the Warrior belt; the caster belts, idols, librams, and totems do not fit your Warrior.</div>
     <p class="source-note">Vendor location and costs: <a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview" target="_blank" rel="noopener">Tarnished Undermine Real vendor guide</a> · <a href="https://www.wowhead.com/forever/npc=227853/pix-xizzix" target="_blank" rel="noopener">Pix Xizzix</a></p>
   </section>
+
+<section class="tab-panel" id="enchantsPanel" role="tabpanel" aria-labelledby="enchantsTab" hidden>
+  <h2>Recommended Enchants</h2>
+  <p class="sub">Check an enchant once it is applied. A slot turns green when one listed option is checked; progress saves in this browser.</p>
+  <p class="source-note">Recommendations for Protection Warrior, based on the <a href="https://www.wowhead.com/forever/guide/classes/warrior/protection/enchants-consumables-pve-tank" target="_blank" rel="noopener">Wowhead WoW: Forever enchant guide</a>.</p>
+  <div class="enchant-progress" id="enchantProgressText">0 of 0 slots enchanted</div>
+  <progress id="enchantProgress" max="1" value="0" aria-label="Enchant checklist progress"></progress>
+  <div id="enchantList" class="enchant-grid"></div>
+</section>
 </main>
 <script src="https://wow.zamimg.com/widgets/power.js" defer></script>
 <script src="shared-removals.js"></script>
@@ -434,6 +446,14 @@ tabButtons.forEach(button => button.addEventListener("click",() => {
   });
 }));
 update();
+
+const enchantData=[["Head",[["Lesser Arcanum of Voracity","Use the guide’s recommended head enchant."]]],["Shoulders",[["Chromatic Mantle of the Dawn","Defensive pick."],["Nature Mantle of the Dawn","Alternative shoulder enchant."]]],["Neck",[["Enchant Necklace - Deflection","Tank-focused defensive pick."],["Enchant Necklace - Strength","Offensive threat alternative."]]],["Back",[["Enchant Cloak - Agility","Guide’s combined offensive and defensive pick."],["Enchant Cloak - Superior Defense","More armor-focused alternative."]]],["Chest",[["Enchant Chest - Major Stamina","Defensive tank pick."],["Enchant Chest - Greater Stats","Offensive alternative."]]],["Wrists",[["Enchant Bracer - Superior Stamina","Defensive pick."],["Enchant Bracer - Superior Strength","Offensive threat alternative."]]],["Hands",[["Rugged Armor Kit","Defensive armor kit; made by Leatherworking."],["Enchant Gloves - Superior Strength","Offensive threat pick."],["Enchant Gloves - Greater Agility","Alternative for avoidance and threat."]]],["Legs",[["Lesser Arcanum of Voracity","Guide’s recommended leg enchant."]]],["Feet",[["Enchant Boots - Greater Stamina","Defensive tank pick."],["Enchant Boots - Greater Agility","Offensive alternative."],["Enchant Boots - Speed","Movement utility."]]],["Weapon",[["Enchant Weapon - Crusader","Guide’s preferred overall weapon enchant."],["Enchant Weapon - Agility","Defensive alternative."],["Enchant Weapon - Recovery","Defensive alternative; triggers when attacks are dodged or parried."],["Fiery Blaze Enchantment","Area damage option."]]],["Shield",[["Enchant Shield - Greater Stamina","Defensive tank pick."],["Thorium Shield Spike","Offensive threat option; made by Blacksmithing."]]]];
+const enchantStorageKey="wow-forever-protection-warrior-enchants-v1";
+let appliedEnchants={};try{appliedEnchants=JSON.parse(localStorage.getItem(enchantStorageKey)||"{}")||{}}catch{}
+const enchantRoot=document.querySelector("#enchantList");
+for(const [slot,picks] of enchantData){const card=document.createElement("article");card.className="enchant-slot";card.dataset.slot=slot;const heading=document.createElement("h3"),title=document.createElement("span"),status=document.createElement("span"),list=document.createElement("div");title.textContent=slot;status.className="status";list.className="enchant-picks";heading.append(title,status);for(const [name,note] of picks){const label=document.createElement("label"),input=document.createElement("input"),copy=document.createElement("span"),link=document.createElement("a"),description=document.createElement("span"),id=(slot+"|"+name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");label.className="enchant-pick";input.type="checkbox";input.className="enchant-check";input.dataset.enchantId=id;input.checked=Boolean(appliedEnchants[id]);link.className="enchant-link";link.href="https://www.wowhead.com/forever/search?q="+encodeURIComponent(name);link.target="_blank";link.rel="noopener";link.textContent=name;description.className="enchant-note";description.textContent=note;copy.append(link,description);label.append(input,copy);list.append(label)}card.append(heading,list);enchantRoot.append(card)}
+function updateEnchantChecklist(){const cards=[...enchantRoot.querySelectorAll(".enchant-slot")];let complete=0;for(const card of cards){const done=[...card.querySelectorAll(".enchant-check")].some(input=>input.checked);card.classList.toggle("complete",done);card.querySelector(".status").textContent=done?"✓ Enchanted":"Not enchanted";if(done)complete++}const progress=document.querySelector("#enchantProgress");progress.max=cards.length||1;progress.value=complete;document.querySelector("#enchantProgressText").textContent=complete+" of "+cards.length+" slots enchanted";appliedEnchants=Object.fromEntries([...enchantRoot.querySelectorAll(".enchant-check")].filter(input=>input.checked).map(input=>[input.dataset.enchantId,true]));try{localStorage.setItem(enchantStorageKey,JSON.stringify(appliedEnchants))}catch{}}
+enchantRoot.addEventListener("change",event=>{if(event.target.matches(".enchant-check"))updateEnchantChecklist()});updateEnchantChecklist();
 </script>
 </body>
 </html>
