@@ -98,17 +98,21 @@
     }
     if (/questline|\bquest\b/.test(lower)) {
       if (/questline/.test(lower)) {
-        const lead = source.split(/questline/i)[0].replace(/[·,;:.]+$/g,"").trim();
+        const lead = source.split(/questline/i)[0].replace(/^(?:bis|great|good|option)\s*[·:-]?\s*/i,"").replace(/[·,;:.]+$/g,"").trim();
         if (lead && lead.length < 64) return {key:"quest:"+lead.toLowerCase(), name:lead+" questline", kind:"Questline", repeatable:false};
+        return {key:"quest:"+itemName.toLowerCase(), name:itemName+" quest", kind:"Quest", repeatable:false};
       }
-      const lead = source.split(/\bquest\b/i)[0].replace(/[·,;:.]+$/g,"").trim();
+      const lead = source.split(/\bquest\b/i)[0].replace(/^(?:bis|great|good|option)\s*[·:-]?\s*/i,"").replace(/[·,;:.]+$/g,"").trim();
       if (lead && lead.length < 64) return {key:"quest:"+lead.toLowerCase(), name:lead+" quest", kind:"Quest", repeatable:false};
+      return {key:"quest:"+itemName.toLowerCase(), name:itemName+" quest", kind:"Quest", repeatable:false};
     }
+    if (/azshara/.test(lower)) return {key:"zone:azshara", name:"Questing in Azshara", kind:"Quest / zone activity", repeatable:false};
+    if (/mount hyjal/.test(lower)) return {key:"zone:mount-hyjal", name:"Questing in Mount Hyjal", kind:"Quest / zone activity", repeatable:false};
     if (/world boss/.test(lower)) {
       const boss = source.split(/[·,.;]/)[0].trim();
       return {key:"boss:"+boss.toLowerCase(), name:boss+" encounter", kind:"Boss encounter", repeatable:true};
     }
-    if (/check current guide|unknown|source listed as/.test(lower) || !source.trim())
+    if (/check current guide|unknown|source listed as|single.target|boss fights/.test(lower) || !source.trim())
       return {key:"unknown:"+itemName.toLowerCase(), name:"Confirm source: "+itemName, kind:"Source to confirm", repeatable:false};
     const normalized = source.replace(/[·,.;]+$/g,"").trim();
     return {key:"source:"+normalized.toLowerCase(), name:normalized || ("Source for "+itemName), kind:"Activity", repeatable:false};
@@ -191,6 +195,7 @@
   gear.addEventListener("change",scheduleRefresh);
   refresh();
 })();
+
 
 
 
