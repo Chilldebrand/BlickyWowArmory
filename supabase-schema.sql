@@ -7,8 +7,38 @@ create table if not exists public.wow_bis_removed_items (
 alter table public.wow_bis_removed_items enable row level security;
 revoke all on table public.wow_bis_removed_items from public;
 revoke all on table public.wow_bis_removed_items from anon, authenticated;
+grant select, insert, delete on table public.wow_bis_removed_items to anon;
 
 drop policy if exists "Public can read removed checklist items" on public.wow_bis_removed_items;
 drop policy if exists "Public can add removed checklist items" on public.wow_bis_removed_items;
-drop policy if exists "Public can upsert removed checklist items" on public.wow_bis_removed_items;
-drop policy if exists "Public can restore checklist items" on public.wow_bis_removed_items;
+drop policy if exists "Public can restore removed checklist items" on public.wow_bis_removed_items;
+
+create policy "Public can read removed checklist items"
+  on public.wow_bis_removed_items for select to anon
+  using (character_key in (
+    'protection-warrior-blicky-bambino',
+    'beast-mastery-hunter-big-squirt',
+    'restoration-druid-cheddar-wapp',
+    'balance-druid-cheddar-wapp'
+  ));
+
+create policy "Public can add removed checklist items"
+  on public.wow_bis_removed_items for insert to anon
+  with check (
+    character_key in (
+      'protection-warrior-blicky-bambino',
+      'beast-mastery-hunter-big-squirt',
+      'restoration-druid-cheddar-wapp',
+      'balance-druid-cheddar-wapp'
+    ) and item_key ~ '^[a-z0-9-]{1,180}$'
+  );
+
+create policy "Public can restore removed checklist items"
+  on public.wow_bis_removed_items for delete to anon
+  using (character_key in (
+    'protection-warrior-blicky-bambino',
+    'beast-mastery-hunter-big-squirt',
+    'restoration-druid-cheddar-wapp',
+    'balance-druid-cheddar-wapp'
+  ));
+
