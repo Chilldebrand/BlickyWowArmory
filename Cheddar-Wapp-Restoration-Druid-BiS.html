@@ -87,6 +87,6 @@ const vendorDisplayRows=vendorRows.map(([name,slot,cost,note])=>["Vendor",slot,n
 const vendorLink=document.createElement("p");vendorLink.className="source-note";vendorLink.innerHTML='Vendor details: <a href="https://www.wowhead.com/forever/npc=227853/pix-xizzix" target="_blank" rel="noopener">Pix Xizzix</a> · <a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview" target="_blank" rel="noopener">Tarnished Undermine Reals guide</a>';realsRoot.after(vendorLink);
 
 const pageTabs=[...document.querySelectorAll('[role="tab"]')];pageTabs.forEach(button=>button.addEventListener("click",()=>{pageTabs.forEach(tab=>{const selected=tab===button;tab.setAttribute("aria-selected",String(selected));document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected})}));
-</script><script src="recommended-activities.js"></script>
+</script><script src="recommended-activities.js?v=86c4221f49a576606a646f52ed3fe77d14af542a"></script>
 </body></html>
 
