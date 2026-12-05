@@ -71,9 +71,6 @@
     ["blackmaw hold", "Blackmaw Hold"],
     ["alcaz prison", "Alcaz Prison"],
     ["temple of atal'hakkar", "Temple of Atal'Hakkar"],
-    ["mount hyjal", "Mount Hyjal"],
-    ["western plaguelands", "Western Plaguelands"],
-    ["azshara", "Azshara"],
     ["alterac valley", "Alterac Valley"],
     ["warsong gulch", "Warsong Gulch"],
     ["arathi basin", "Arathi Basin"],
@@ -107,7 +104,7 @@
       const lead = source.split(/\bquest\b/i)[0].replace(/[·,;:.]+$/g,"").trim();
       if (lead && lead.length < 64) return {key:"quest:"+lead.toLowerCase(), name:lead+" quest", kind:"Quest", repeatable:false};
     }
-    if (/boss|world boss/.test(lower)) {
+    if (/world boss/.test(lower)) {
       const boss = source.split(/[·,.;]/)[0].trim();
       return {key:"boss:"+boss.toLowerCase(), name:boss+" encounter", kind:"Boss encounter", repeatable:true};
     }
@@ -194,5 +191,7 @@
   gear.addEventListener("change",scheduleRefresh);
   refresh();
 })();
+
+
 
 
