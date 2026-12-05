@@ -65,8 +65,7 @@ const boeRows=[["Armor","Head","Living Crown","Leatherworking crafted; check Auc
 const vendorRows=[["Idol of Synthesis","Idol",50,"Best class-specific idol option and the lowest-cost purchase."],["Blessed Band of Light","Ring",75,"Top ring option from Pix Xizzix."],["Drape of Recovery","Back",75,"Vendor cloak alternative."],["Caretaker's Cord","Waist",100,"Vendor belt alternative."],["Serenity Field","Trinket",125,"Healing Power throughput trinket."],["Weakness Analyzer","Trinket",125,"Healing Power alternative; compare with Serenity Field."]];
 for(const [section,slot,name,source] of [...targetRows,...boeRows]){if(!items[name])items[name]=["",source,section==="Vendor"?"reals":"target"];else items[name][1]=source;}for(const [name,slot,cost,note] of vendorRows)items[name]=["",cost+" Tarnished Undermine Reals · Pix Xizzix, Booty Bay. "+note,"reals"];render();
 function addMirrorPanel(id,label,title,subtitle){
- const nav=document.querySelector(".tabs"),anchor=document.querySelector("#enchantsTab"),button=document.createElement("button");
- button.className="tab-button";button.id=id+"Tab";button.type="button";button.setAttribute("role","tab");button.setAttribute("aria-selected","false");button.setAttribute("aria-controls",id+"Panel");button.textContent=label;nav.insertBefore(button,anchor);
+ const button=document.querySelector("#"+id+"Tab");
  const panel=document.createElement("section");panel.className="tab-panel";panel.id=id+"Panel";panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",button.id);panel.hidden=true;
  const h=document.createElement("h2"),p=document.createElement("p"),root=document.createElement("div");h.textContent=title;p.className="sub";p.textContent=subtitle;root.id=id+"List";panel.append(h,p,root);document.querySelector("#enchantsPanel").before(panel);return root;
 }
