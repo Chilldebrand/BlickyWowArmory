@@ -88,9 +88,7 @@
     footer { margin-top:30px; padding:18px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:.9rem; background:#172321; }
     @media (max-width:560px) { main{padding:18px 12px 40px} header{padding:20px} }
     @media print { :root{color-scheme:light} body{background:white;color:#111} header,.slot,footer,.rank-card,.callout{background:white;border-color:#999;box-shadow:none} .sub,.source,.source-note,.status,footer,.progress-label,.rank-card p,.callout{color:#333} button,.tabs{display:none} .group{display:block}.slot,.rank-card{break-inside:avoid;margin:8px 0} a{color:#111} }
-  
-    .enchant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin:16px 0}.enchant-slot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#172321;transition:background .2s,border-color .2s}.enchant-slot.complete{background:linear-gradient(120deg,var(--green),#183729);border-color:var(--green-line)}.enchant-slot h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:13px 15px;background:#ffffff08;font-size:1.02rem}.enchant-picks{padding:3px 14px 12px}.enchant-pick{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:9px;padding:10px 2px;border-top:1px solid #ffffff12;cursor:pointer}.enchant-pick:first-child{border-top:0}.enchant-check{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green-line)}.enchant-name{display:block;font-weight:750}.enchant-note{display:block;color:var(--muted);font-size:.88rem}.enchant-link{color:#f0c778}.enchant-progress{margin:14px 0 6px;color:var(--muted);font-size:.9rem}
-</style>
+  </style>
 </head>
 <body>
 <main>
@@ -104,8 +102,7 @@
     <button class="tab-button" id="gearTab" role="tab" aria-selected="true" aria-controls="checklistPanel" type="button">Pre-Raid Checklist</button>
     <button class="tab-button" id="boeTab" role="tab" aria-selected="false" aria-controls="boePanel" type="button">BOE Upgrades</button>
     <button class="tab-button" id="sealsTab" role="tab" aria-selected="false" aria-controls="sealsPanel" type="button">Booty Bay Reals</button>
-      <button class="tab-button" id="enchantsTab" role="tab" aria-selected="false" aria-controls="enchantsPanel" type="button">Enchant Checklist</button>
-</nav>
+  </nav>
   <section class="tab-panel" id="checklistPanel" role="tabpanel" aria-labelledby="gearTab">
     <section class="toolbar" aria-label="Checklist progress and actions">
       <div class="progress-wrap"><div class="progress-label"><span id="progressText">0 of 15 slots covered</span><span id="itemText">0 of 45 items</span></div><progress id="progress" max="15" value="0"></progress></div>
@@ -120,6 +117,7 @@
     </section>
     <footer><strong>Tip:</strong> Rings, trinkets, and weapons can use multiple equipment slots in-game. This checklist tracks each gear category as covered when at least one listed option is checked. Tier 0.5 pieces come from the Heroism upgrade questline.</footer>
   </section>
+
   <section class="tab-panel" id="boePanel" role="tabpanel" aria-labelledby="boeTab" hidden>
     <h2>BOE upgrades to watch for</h2>
     <p class="sub">These can be bought from the Auction House when listed, or found as world drops. Ranked by how relevant they look against your currently equipped gear and the Protection guide.</p>
@@ -138,19 +136,10 @@
     <div class="callout"><strong>Vendor scope:</strong> Pix also sells class-specific belts and relics for other classes. Valiant’s Waistguard is the Warrior belt; the caster belts, idols, librams, and totems do not fit your Warrior.</div>
     <p class="source-note">Vendor location and costs: <a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview" target="_blank" rel="noopener">Tarnished Undermine Real vendor guide</a> · <a href="https://www.wowhead.com/forever/npc=227853/pix-xizzix" target="_blank" rel="noopener">Pix Xizzix</a></p>
   </section>
-
-<section class="tab-panel" id="enchantsPanel" role="tabpanel" aria-labelledby="enchantsTab" hidden>
-  <h2>Recommended Enchants</h2>
-  <p class="sub">Check an enchant once it is applied. A slot turns green when one listed option is checked; progress saves in this browser.</p>
-  <p class="source-note">Recommendations for Protection Warrior, based on the <a href="https://www.wowhead.com/forever/guide/classes/warrior/protection/enchants-consumables-pve-tank" target="_blank" rel="noopener">Wowhead WoW: Forever enchant guide</a>.</p>
-  <div class="enchant-progress" id="enchantProgressText">0 of 0 slots enchanted</div>
-  <progress id="enchantProgress" max="1" value="0" aria-label="Enchant checklist progress"></progress>
-  <div id="enchantList" class="enchant-grid"></div>
-</section>
 </main>
+<script>const whTooltips = {colorLinks:true,iconizeLinks:true,renameLinks:false,iconSize:"small"};</script>
 <script src="https://wow.zamimg.com/widgets/power.js" defer></script>
-<script src="supabase-config.js?v=shared-removals-1"></script>
-  <script src="shared-removals.js?v=shared-removals-1"></script>
+<script src="supabase-config.js"></script><script src="shared-removals.js"></script>
 <script>
 const itemIds = {
   "Helm of the Executioner":22411,"Faceguard of Heroism":226869,"Crown of Heroism":226860,"Enchanted Thorium Helm":12620,"Defias Enforcer's Mask":287019,
@@ -281,21 +270,21 @@ const itemIds = {
   "Triumphant Shield of the Monkey":15687
 };
 const iconNames = {
-  "Helm of the Executioner":"inv_helmet_01","Faceguard of Heroism":"inv_helmet_02","Crown of Heroism":"inv_helmet_02","Enchanted Thorium Helm":"inv_helmet_02","Defias Enforcer's Mask":"inv_misc_bandana_03",
+  "Helm of the Executioner":"inv_helmet_01","Faceguard of Heroism":"inv_helmet_02","Crown of Heroism":"inv_helmet_02","Enchanted Thorium Helm":"inv_helmet_02",
   "Pauldrons of Heroism":"inv_shoulder_30","Spaulders of Containment":"inv_shoulder_22","Ebonsteel Spaulders":"inv_shoulder_25","Razorsteel Shoulders":"inv_shoulder_16",
   "Stalwart Cloak":"inv_misc_cape_16","Howler's Furs":"inv_misc_cape_10","Arcanoweave Cloak":"inv_misc_cape_05","Drape of Recovery":"inv_misc_cape_06","Shifting Cloak":"inv_misc_cape_20",
-  "Breastplate of the Chromatic Flight":"inv_chest_plate09","Breastplate of Heroism":"inv_chest_plate03","Savage Gladiator Chain":"inv_chest_chain_15","Burnished Pridescales":"inv_chest_plate07","Ornate Adamantium Breastplate":"inv_chest_plate09",
+  "Breastplate of the Chromatic Flight":"inv_chest_plate09","Breastplate of Heroism":"inv_chest_plate03","Savage Gladiator Chain":"inv_chest_chain_15",
   "Wristguards of Heroism":"inv_bracer_18","Battleborn Armbraces":"inv_bracer_17","Gargantuan Wristguards":"inv_bracer_14",
   "Handguards of Heroism":"inv_gauntlets_26","Gauntlets of Heroism":"inv_gauntlets_26","Edgemaster's Handguards":"inv_gauntlets_30","Reiver Claws":"inv_gauntlets_29","Chestguard of Heroism":"inv_chest_plate03","Vambraces of the Sadist":"inv_bracer_17",
   "Valiant's Waistguard":"inv_belt_33","Girdle of Extracted Answers":"inv_belt_12","Brigam Girdle":"inv_belt_33","Waistguard of Heroism":"inv_belt_34","Felstriker":"inv_weapon_shortblade_25",
-  "Handcrafted Mastersmith Leggings":"inv_pants_04","Sentinel's Plate Legguards":"inv_pants_plate_20","Legguards of Heroism":"inv_pants_04","Legplates of Reinforced Crystal":"inv_pants_plate_01","Legplates of Vigilance":"inv_pants_04",
+  "Handcrafted Mastersmith Leggings":"inv_pants_04","Sentinel's Plate Legguards":"inv_pants_plate_20","Legguards of Heroism":"inv_pants_04","Legplates of Reinforced Crystal":"inv_pants_plate_01",
   "Furbolg Berserker's Boots":"inv_boots_chain_08","Sabatons of Heroism":"inv_boots_plate_03","Ribsteel Footguards":"inv_boots_plate_08","Grimy Metal Boots":"inv_boots_plate_03",
   "Beads of Ogre Might":"inv_jewelry_amulet_05","Mark of Fordring":"inv_jewelry_talisman_07","Horn of Ve'han":"inv_misc_horn_03",
   "Cutthroat's Signet":"inv_jewelry_ring_01","Blackstone Ring":"inv_jewelry_ring_17","Magni's Will":"inv_jewelry_ring_05","Painweaver Band":"inv_jewelry_ring_18",
   "Ring of Awareness":"inv_jewelry_ring_01","Blessed Band of Light":"inv_jewelry_ring_60","Channeler's Ring":"inv_jewelry_ring_24",
   "Adaptive Combat Assistant":"inv_engineering_90_lightningbox","Weakness Analyzer":"inv_misc_blizzcon09_graphicscard","Serenity Field":"inv_misc_enggizmos_36","Defender's Grip Stabilizer":"ui_profession_engineering",
   "Royal Seal of Eldre'Thalas":"inv_jewelry_talisman_10","Heart of Wyrmthalak":"inv_misc_gem_bloodstone_01",
-  "Ironfoe":"spell_frost_frostbrand","Iceblade Hacker":"inv_axe_03","Persuader":"inv_hammer_08","Mirah's Song":"inv_sword_34",
+  "Ironfoe":"spell_frost_frostbrand","Iceblade Hacker":"inv_axe_03","Persuader":"inv_hammer_08",
   "The Immovable Object":"spell_frost_chillingarmor","Blackskull Shield":"spell_shadow_grimward","Intricately Runed Shield":"inv_shield_02","Draconian Deflector":"inv_shield_20",
   "Satyr's Bow":"inv_weapon_bow_03","Deep Jungle Rifle":"inv_weapon_rifle_04","Bloodseeker":"inv_weapon_crossbow_07","Blackcrow":"inv_weapon_crossbow_04","Gorewood Bow":"inv_weapon_bow_04",
   "Stoneskin Gargoyle Cape":"inv_misc_cape_19","Cloak of the Tidemistress":"inv_misc_cape_05",
@@ -307,23 +296,26 @@ function itemIcon(name) {
   icon.className = "item-icon";
   icon.style.setProperty("padding","0","important");
   icon.href = id ? "https://www.wowhead.com/forever/item="+id : "#";
-  if (id) { icon.dataset.wowhead = "item="+id; icon.dataset.game = "wow"; icon.dataset.type = "item"; }
+  if (id) {
+    icon.dataset.wowhead = "item="+id;
+    icon.dataset.game = "wow";
+    icon.dataset.type = "item";
+    icon.dataset.whIconizeLink = "true";
+    icon.dataset.whIconSize = "small";
+  }
   icon.target = "_blank";
   icon.rel = "noopener";
   icon.setAttribute("aria-label",name+" item icon; opens Wowhead item details");
   icon.title = name+" · view Wowhead details";
-  if (id) {
-    const image = document.createElement("img");
-    const iconName = iconNames[name] || "inv_misc_questionmark";
-    image.src = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
-    image.alt = "";
-    image.loading = "lazy";
-    image.onerror = () => { icon.classList.add("fallback"); image.remove(); };
-    icon.append(image);
-    icon.dataset.whIcon = "https://wow.zamimg.com/images/wow/icons/large/"+iconName+".jpg";
-  } else icon.classList.add("fallback");
+  if (!id) icon.classList.add("fallback");
   return icon;
 }
+function refreshWowheadIcons() {
+  if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
+    window.$WowheadPower.refreshLinks();
+  }
+}
+document.addEventListener("DOMContentLoaded",refreshWowheadIcons,{once:true});
 const vendorItems = [
   {name:"Valiant's Waistguard",slot:"Warrior belt",cost:100,tag:"Balanced Protection priority",note:"The Protection guide’s all-around waist BiS. It replaces the equipped Girdle of Extracted Answers when you want more defensive balance; keep the Girdle for its higher damage/threat setup."},
   {name:"Stalwart Cloak",slot:"Cloak",cost:75,tag:"Best tank cloak",note:"Protection BiS cloak. Compared with the Regal Direhorn Drape on your Armory, this adds armor, stamina, and 1% hit. Strong survival and threat upgrade."},
@@ -375,10 +367,6 @@ const sections = [
     ["Ranged", [["Carapace Spine Crossbow","Nerub'enkan, Stratholme."],["Deep Jungle Rifle","Thunderhoof, The Shaper's Terrace."],["Archstrike Bow of the Beast","World drop."],["Hawkeye Bow of the Beast","World drop."],["Willey's Portable Howitzer","Cannon Master Willey, Stratholme."],["Ogre Toothpick Shooter","Gordok Tribute, Dire Maul."],["Eaglehorn Long Bow","World drop."],["Heartseeking Crossbow","World drop."],["Blackcrow","Shadow Hunter Vosh'gajin, Lower Blackrock Spire."],["Flawless Arcanite Rifle","Engineering (crafted)."],["Gryphonwing Long Bow","World drop."],["Satyr's Bow","Zevrim Thornhoof, Dire Maul East."],["Bloodseeker","Reward for Hero of the Stormpike (Alterac Valley)."],["Gorewood Bow","The Scarlet Oracle, Demetria."]]],
   ]}
 ];
-
-const guideBackups={"Head":[["Faceguard of Heroism","Tier 0.5 Heroism questline."],["Crown of Heroism","Tier 0.5 Heroism questline."],["Enchanted Thorium Helm","Blacksmithing (crafted)."],["Defias Enforcer's Mask","Alcaz Jailer, Alcaz Prison."]],"Shoulders":[["Premier Mortarplate Shoulders","Arathi Basin: 10 Marks of Honor and 6,350 Honor."],["Sentinel's Pauldrons","Blacksmithing (crafted)."]],"Wrists":[["Spike Crested Bracers","Bonesnout the Unbroken."]],"Hands":[["Octofinger Gauntlets","Tunnelweb Matriarch."],["Stronghold Gauntlets","Blacksmithing (crafted)."],["Gloves of Holy Might","World BOE; Auction House or world drop (strong vs. Undead)."]],"Legs":[["Legplates of Vigilance","Sothos and Jarien's Heirlooms, Stratholme (Tier 0.5 event)."]],"Feet":[["Sapphiron's Scale Boots","World drop; BOE/Auction House."]],"Neck":[["Medallion of Grand Marshal Morris","World BOE; Auction House or world drop."]],"Rings (two slots)":[["Myrmidon's Signet","World BOE; Auction House or world drop."],["Band of Flesh","Ramstein the Gorger, Stratholme."],["Venomvessel Ring","Venomridge."]],"Trinkets (two slots)":[["Darkmoon Card: Maelstrom","Elementals Deck."],["Behemoth Bones","Blackmaw Behemoth."],["Hand of Justice","Emperor Dagran Thaurissan, Blackrock Depths."],["Blackhand's Breadth","General Drakkisath's Demise quest."],["The Lion Horn of Stormwind","World BOE; Auction House or world drop."],["Force of Will","General Angerforge, Blackrock Depths."],["Talisman of Arathor","Friendly with The League of Arathor."]],"One-handed weapon":[["Mirah's Song","Kirtonos the Herald quest reward, Scholomance."],["Scaleguard Scimitar","Direhorn Matriarch."],["Dal'Rend's Sacred Charge","Warchief Rend Blackhand, Upper Blackrock Spire."],["Talon of Tor'Rel","Tor'Rel."],["Krol Blade","World BOE; Auction House."],["Thrash Blade","Corruption of Earth and Seed quest."],["Cinderedge Crescent","Cinder."]],"Shield":[["Avalanchion's Stony Hide","Avalanchion (world boss)."],["Bloodfur Bulwark","Withermaw."],["Barrier Shield","Mizzle the Crafty."],["Draconian Deflector","General Drakkisath, Upper Blackrock Spire."]],"Ranged":[["Truesight Rifle","Sabella No-Eyes."],["Precisely Calibrated Boomstick","World BOE; Auction House or world drop."]]};
-for(const sec of sections)for(const [slot,items]of sec.slots)for(const row of guideBackups[slot]||[])if(!items.some(x=>x[0]===row[0]))items.push(row);
-
 const root = document.querySelector("#gear");
 const key = "wow-forever-protection-warrior-checklist-v1";
 const characterKey = "protection-warrior-blicky-bambino";
@@ -446,6 +434,7 @@ function renderChecklist() {
   }
   if (!archivedGroups.length) { const empty = document.createElement("p"); empty.className = "archive-empty"; empty.textContent = "No archived items."; archiveRoot.append(empty); }
   update();
+  refreshWowheadIcons();
 }
 function showSharedStatus(status,error) {
   sharedStatus = status;
@@ -499,16 +488,9 @@ tabButtons.forEach(button => button.addEventListener("click",() => {
   });
 }));
 update();
-
-const enchantData=[["Head",[["Lesser Arcanum of Voracity","Use the guide’s recommended head enchant."]]],["Shoulders",[["Chromatic Mantle of the Dawn","Defensive pick."],["Nature Mantle of the Dawn","Alternative shoulder enchant."]]],["Neck",[["Enchant Necklace - Deflection","Tank-focused defensive pick."],["Enchant Necklace - Strength","Offensive threat alternative."]]],["Back",[["Enchant Cloak - Agility","Guide’s combined offensive and defensive pick."],["Enchant Cloak - Superior Defense","More armor-focused alternative."]]],["Chest",[["Enchant Chest - Major Stamina","Defensive tank pick."],["Enchant Chest - Greater Stats","Offensive alternative."]]],["Wrists",[["Enchant Bracer - Superior Stamina","Defensive pick."],["Enchant Bracer - Superior Strength","Offensive threat alternative."]]],["Hands",[["Rugged Armor Kit","Defensive armor kit; made by Leatherworking."],["Enchant Gloves - Superior Strength","Offensive threat pick."],["Enchant Gloves - Greater Agility","Alternative for avoidance and threat."]]],["Legs",[["Lesser Arcanum of Voracity","Guide’s recommended leg enchant."]]],["Feet",[["Enchant Boots - Greater Stamina","Defensive tank pick."],["Enchant Boots - Greater Agility","Offensive alternative."],["Enchant Boots - Speed","Movement utility."]]],["Weapon",[["Enchant Weapon - Crusader","Guide’s preferred overall weapon enchant."],["Enchant Weapon - Agility","Defensive alternative."],["Enchant Weapon - Recovery","Defensive alternative; triggers when attacks are dodged or parried."],["Fiery Blaze Enchantment","Area damage option."]]],["Shield",[["Enchant Shield - Greater Stamina","Defensive tank pick."],["Thorium Shield Spike","Offensive threat option; made by Blacksmithing."]]]];
-const enchantStorageKey="wow-forever-protection-warrior-enchants-v1";
-let appliedEnchants={};try{appliedEnchants=JSON.parse(localStorage.getItem(enchantStorageKey)||"{}")||{}}catch{}
-const enchantRoot=document.querySelector("#enchantList");
-for(const [slot,picks] of enchantData){const card=document.createElement("article");card.className="enchant-slot";card.dataset.slot=slot;const heading=document.createElement("h3"),title=document.createElement("span"),status=document.createElement("span"),list=document.createElement("div");title.textContent=slot;status.className="status";list.className="enchant-picks";heading.append(title,status);for(const [name,note] of picks){const label=document.createElement("label"),input=document.createElement("input"),copy=document.createElement("span"),link=document.createElement("a"),description=document.createElement("span"),id=(slot+"|"+name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");label.className="enchant-pick";input.type="checkbox";input.className="enchant-check";input.dataset.enchantId=id;input.checked=Boolean(appliedEnchants[id]);link.className="enchant-link";link.href="https://www.wowhead.com/forever/search?q="+encodeURIComponent(name);link.target="_blank";link.rel="noopener";link.textContent=name;description.className="enchant-note";description.textContent=note;copy.append(link,description);label.append(input,copy);list.append(label)}card.append(heading,list);enchantRoot.append(card)}
-function updateEnchantChecklist(){const cards=[...enchantRoot.querySelectorAll(".enchant-slot")];let complete=0;for(const card of cards){const done=[...card.querySelectorAll(".enchant-check")].some(input=>input.checked);card.classList.toggle("complete",done);card.querySelector(".status").textContent=done?"✓ Enchanted":"Not enchanted";if(done)complete++}const progress=document.querySelector("#enchantProgress");progress.max=cards.length||1;progress.value=complete;document.querySelector("#enchantProgressText").textContent=complete+" of "+cards.length+" slots enchanted";appliedEnchants=Object.fromEntries([...enchantRoot.querySelectorAll(".enchant-check")].filter(input=>input.checked).map(input=>[input.dataset.enchantId,true]));try{localStorage.setItem(enchantStorageKey,JSON.stringify(appliedEnchants))}catch{}}
-enchantRoot.addEventListener("change",event=>{if(event.target.matches(".enchant-check"))updateEnchantChecklist()});updateEnchantChecklist();
 </script>
 <script src="recommended-activities.js?v=a804852f9a25efb9de134a23c17404ae85bfdeb7"></script>
 </body>
 </html>
+
 
