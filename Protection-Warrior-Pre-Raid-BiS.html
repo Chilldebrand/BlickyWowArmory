@@ -311,9 +311,8 @@ function itemIcon(name) {
   return icon;
 }
 function refreshWowheadIcons() {
-  if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
-    window.$WowheadPower.refreshLinks();
-  }
+  const power = typeof $WowheadPower !== "undefined" ? $WowheadPower : window.$WowheadPower;
+  if (power && typeof power.refreshLinks === "function") power.refreshLinks();
 }
 document.addEventListener("DOMContentLoaded",refreshWowheadIcons,{once:true});
 const vendorItems = [
