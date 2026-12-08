@@ -17,6 +17,8 @@
     select:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
     iframe { display:block; width:100%; height:calc(100vh - 155px); min-height:760px; border:1px solid var(--line); border-radius:16px; background:#101a19; }
     @media(max-width:560px) { main{padding:12px} header{padding:17px} label{width:100%;justify-content:space-between} select{min-width:0;flex:1} iframe{height:calc(100vh - 170px);min-height:700px} }
+  
+    #simPanel{margin:0 0 18px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}#simPanel h2{margin:0 0 5px;font-size:1.2rem}#simPanel p{margin:0 0 12px;color:var(--muted)}.sim-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px}#openSim{display:inline-block;padding:10px 15px;border:1px solid #e2ba76;border-radius:9px;background:#c99750;color:#192321;font-weight:750;text-decoration:none}#openSim:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   </style>
 </head>
 <body>
@@ -25,23 +27,40 @@
     <h1>West Blue Bell BIS Guides</h1>
     <label for="characterSelect">Character
       <select id="characterSelect" aria-label="Select character">
-        <option value="Protection-Warrior-Pre-Raid-BiS.html">Blicky Bambino — Protection Warrior</option>
-        <option value="Big-Squirt-Beast-Mastery-Hunter-BiS.html">Big Squirt — Beast Mastery Hunter</option>
-        <option value="Cheddar-Wapp-Restoration-Druid-BiS.html">Cheddar Wapp — Restoration Druid (Healer)</option>
-        <option value="Cheddar-Wapp-Balance-Druid-BiS.html">Cheddar Wapp — Balance Druid (DPS)</option>
+        <option value="Protection-Warrior-Pre-Raid-BiS.html" data-sim="warrior-protection">Blicky Bambino — Protection Warrior</option>
+        <option value="Big-Squirt-Beast-Mastery-Hunter-BiS.html" data-sim="hunter">Big Squirt — Beast Mastery Hunter</option>
+        <option value="Cheddar-Wapp-Restoration-Druid-BiS.html" data-sim="druid-restoration">Cheddar Wapp — Restoration Druid (Healer)</option>
+        <option value="Cheddar-Wapp-Balance-Druid-BiS.html" data-sim="druid-balance">Cheddar Wapp — Balance Druid (DPS)</option>
       </select>
     </label>
   </header>
+
+  <section id="simPanel" aria-labelledby="simHeading">
+    <h2 id="simHeading">WoW: Forever Simming</h2>
+    <p>Choose the selected character’s class and spec, then open its WoWSims simulator in a new tab.</p>
+    <div class="sim-controls"><label for="simClass">Class and spec
+      <select id="simClass" aria-label="Choose a WoWSims class and spec">
+        <option data-key="warrior-protection" value="https://wowsims.com/forever/warrior/protection/">Protection Warrior</option>
+        <option data-key="hunter" value="https://wowsims.com/forever/hunter/">Beast Mastery Hunter</option>
+        <option data-key="druid-balance" value="https://wowsims.com/forever/druid/balance/">Balance Druid</option>
+        <option data-key="druid-restoration" value="https://wowsims.com/forever/druid/restoration/">Restoration Druid</option>
+      </select>
+    </label><a id="openSim" href="https://wowsims.com/forever/warrior/protection/" target="_blank" rel="noopener noreferrer">Open WoWSims</a></div>
+  </section>
   <iframe id="guide" title="Selected character BIS guide"></iframe>
 </main>
 <script>
 const select = document.querySelector("#characterSelect");
 const guide = document.querySelector("#guide");
+const simClass=document.querySelector("#simClass");const openSim=document.querySelector("#openSim");
+function syncSim(){const option=select.options[select.selectedIndex];const match=[...simClass.options].find(item=>item.dataset.key===option.dataset.sim);if(match)simClass.value=match.value;openSim.href=simClass.value;openSim.setAttribute("aria-label","Open WoWSims "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");}
+simClass.addEventListener("change",()=>{openSim.href=simClass.value;openSim.setAttribute("aria-label","Open WoWSims "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");});
 const storageKey = "west-blue-bell-bis-character-v1";
 let saved = "";
 try { saved = localStorage.getItem(storageKey) || ""; } catch {}
 if ([...select.options].some(option => option.value === saved)) select.value = saved;
 function loadCharacter() {
+  syncSim();
   guide.src = select.value;
   guide.title = select.options[select.selectedIndex].text + " BIS guide";
   try { localStorage.setItem(storageKey, select.value); } catch {}
