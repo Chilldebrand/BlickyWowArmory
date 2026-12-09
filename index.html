@@ -31,6 +31,7 @@
         <option value="Big-Squirt-Beast-Mastery-Hunter-BiS.html" data-sim="hunter">Big Squirt — Beast Mastery Hunter</option>
         <option value="Cheddar-Wapp-Restoration-Druid-BiS.html" data-sim="druid-restoration">Cheddar Wapp — Restoration Druid (Healer)</option>
         <option value="Cheddar-Wapp-Balance-Druid-BiS.html" data-sim="druid-balance">Cheddar Wapp — Balance Druid (DPS)</option>
+        <option value="Stahlrik-Thebald-Retribution-Paladin-BiS.html" data-sim="paladin-retribution">Stahlrik the Bald — Retribution Paladin</option>
       </select>
     </label>
   </header>
@@ -44,6 +45,7 @@
         <option data-key="hunter" value="https://wowsims.com/forever/hunter/">Beast Mastery Hunter</option>
         <option data-key="druid-balance" value="https://wowsims.com/forever/druid/balance/">Balance Druid</option>
         <option data-key="druid-restoration" value="https://wowsims.com/forever/druid/restoration/">Restoration Druid</option>
+        <option data-key="paladin-retribution" value="https://foreversims.com/sims/retribution-paladin">Retribution Paladin · Forever Sims</option>
       </select>
     </label><a id="openSim" href="https://wowsims.com/forever/warrior/protection/" target="_blank" rel="noopener noreferrer">Open WoWSims</a></div>
   </section>
@@ -53,8 +55,8 @@
 const select = document.querySelector("#characterSelect");
 const guide = document.querySelector("#guide");
 const simClass=document.querySelector("#simClass");const openSim=document.querySelector("#openSim");
-function syncSim(){const option=select.options[select.selectedIndex];const match=[...simClass.options].find(item=>item.dataset.key===option.dataset.sim);if(match)simClass.value=match.value;openSim.href=simClass.value;openSim.setAttribute("aria-label","Open WoWSims "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");}
-simClass.addEventListener("change",()=>{openSim.href=simClass.value;openSim.setAttribute("aria-label","Open WoWSims "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");});
+function syncSim(){const option=select.options[select.selectedIndex];const match=[...simClass.options].find(item=>item.dataset.key===option.dataset.sim);if(match)simClass.value=match.value;openSim.href=simClass.value;const platform=simClass.options[simClass.selectedIndex].dataset.key==="paladin-retribution"?"Forever Sims":"WoWSims";openSim.textContent="Open "+platform;openSim.setAttribute("aria-label","Open "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");}
+simClass.addEventListener("change",()=>{openSim.href=simClass.value;const platform=simClass.options[simClass.selectedIndex].dataset.key==="paladin-retribution"?"Forever Sims":"WoWSims";openSim.textContent="Open "+platform;openSim.setAttribute("aria-label","Open "+simClass.options[simClass.selectedIndex].text+" simulator in a new tab");});
 const storageKey = "west-blue-bell-bis-character-v1";
 let saved = "";
 try { saved = localStorage.getItem(storageKey) || ""; } catch {}
