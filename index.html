@@ -63,7 +63,7 @@ try { saved = localStorage.getItem(storageKey) || ""; } catch {}
 if ([...select.options].some(option => option.value === saved)) select.value = saved;
 function loadCharacter() {
   syncSim();
-  guide.src = select.value;
+  guide.src = select.value + (select.value === "Stahlrik-Thebald-Retribution-Paladin-BiS.html" ? "?v=spacing-20261209" : "");
   guide.title = select.options[select.selectedIndex].text + " BIS guide";
   try { localStorage.setItem(storageKey, select.value); } catch {}
 }
