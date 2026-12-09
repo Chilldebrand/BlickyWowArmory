@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a19">
+  <title>Stahlrik the Bald — Retribution Paladin BiS</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101a19;--panel:#192624;--line:#334743;--text:#eff6ef;--muted:#b1c2ba;--accent:#c99750;--green:#16472e;--green-line:#50b576;--focus:#f2c879}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29413b 0,var(--bg) 58%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+    main{max-width:980px;margin:auto;padding:30px 20px 60px}header,.panel,footer{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#253a35,#182321);margin-bottom:16px}
+    .eyebrow{color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{margin:5px 0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12}h2{font-size:1.3rem;margin:25px 0 10px}.muted,.source{color:var(--muted)}a{color:#f0c778}.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.callout{padding:14px;border:1px solid var(--line);border-radius:12px;background:#20312e;color:var(--muted)}
+    .progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.progress progress{flex:1;min-width:180px;height:12px;accent-color:var(--green-line)}button{border:1px solid #64756e;border-radius:8px;padding:8px 11px;background:#24332f;color:var(--text);font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+    .group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:12px}.slot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#172321}.slot.complete{background:linear-gradient(120deg,var(--green),#183729);border-color:var(--green-line)}.slot h3{display:flex;justify-content:space-between;margin:0;padding:12px 14px;background:#ffffff08}.status{font-size:.8rem;color:var(--muted)}.items{padding:0 13px 10px}.item{display:grid;grid-template-columns:22px 26px minmax(0,1fr);gap:9px;align-items:start;padding:10px 2px;border-top:1px solid #ffffff12}.item:first-child{border-top:0}.item input{width:18px;height:18px;margin:3px 0;accent-color:var(--green-line)}.item-name{font-weight:700}.current .item-name{color:#8ac8ff}.rank{color:var(--accent);font-weight:800}.actions{margin:0 0 8px 55px}.archive{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#172321}.archive h2{margin:0}.archive-slot{margin-top:14px}.archive-slot h3{color:var(--accent);font-size:1rem;margin:0 0 5px}.empty{color:var(--muted)}footer{background:#172321;color:var(--muted);font-size:.9rem;margin-top:24px}
+    @media(max-width:560px){main{padding:14px 10px 35px}header,.panel{padding:18px}}
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="eyebrow">WoW: Forever · Level 60 Human</div>
+    <h1>Stahlrik the Bald<br>Retribution Paladin BiS checklist</h1>
+    <div class="muted">Current gear is marked in blue. Check items you own; recommendations are ranked by the current Forever guide.</div>
+    <div class="links"><a href="https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear" target="_blank" rel="noopener">WoW: Forever Retribution BiS source</a><a href="https://foreversims.com/sims/retribution-paladin" target="_blank" rel="noopener">Open Forever Sims Retribution simulator</a><a href="https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/stahlrik-thebald" target="_blank" rel="noopener">Stahlrik’s Blizzard armory</a></div>
+    <p class="source">Sources checked December 8, 2026. Armory baseline: Grand Crusader’s Helm, Sentimental Locket, Slamshot Shoulders, Waterlogged Burial Shroud, Royal Decorated Armor, Vambraces of the Sadist, Gilded Gauntlets, Cloudrunner Girdle, Outrider Leggings, Greaves of Withering Despair, Chivalrous Signet, Carrot on a Stick, Heart of Wyrmthalak and Relentless Scythe. Second ring and libram slots are empty.</p>
+  </header>
+  <div class="callout"><strong>Set note:</strong> Soulforge is the Paladin Tier 0.5 set. The guide notes the 4-piece and 6-piece configurations perform similarly, so check set bonuses before replacing multiple pieces. Hit gear can also be useful when approaching the 9% melee hit target.</div>
+  <section class="panel" aria-label="Retribution gear checklist">
+    <div class="progress"><span id="progressText">0 items owned</span><progress id="progress" max="1" value="0"></progress><button id="reset" type="button">Reset owned marks</button></div>
+    <div class="muted" id="sharedStatus" role="status" aria-live="polite">Connecting to shared archive…</div>
+    <div id="gear"></div>
+    <section class="archive" aria-labelledby="archiveHeading"><h2 id="archiveHeading">Archived items</h2><p class="muted">These requested Tier 0.5 and Lionheart Helm targets stay here until restored.</p><div id="archiveList"></div></section>
+  </section>
+  <footer>Recommendations are sourced from the linked WoW: Forever Retribution guide. “Current” entries are read from Stahlrik’s armory and are shown separately from ranked upgrade recommendations. Item availability and set value can vary with your hit target and chosen set bonus.</footer>
+</main>
+<script src="supabase-config.js"></script><script src="shared-removals.js"></script>
+<script>
+const characterKey="retribution-paladin-stahlrik-thebald";
+const characterGear={
+  "Armor":[
+    ["Head","Grand Crusader’s Helm",[["Lionheart Helm","Blacksmithing · BiS"],["Stalwart Helm","Near-BiS"],["Soulforge Greathelm","Tier 0.5 set option"],["Mask of the Unforgiven","Stratholme"]]],
+    ["Shoulders","Slamshot Shoulders","Soulforge Spaulders","Defiler’s Lamellar Spaulders","Theramore Pauldrons","Truestrike Shoulders"],
+    ["Back","Waterlogged Burial Shroud","Arcanoweave Cloak","Howler’s Furs","Stalwart Cloak","Cape of the Black Baron"],
+    ["Chest","Royal Decorated Armor","Timbermaw Tunic","Soulforge Breastplate","Dawn Armor","Savage Gladiator Chain"],
+    ["Wrists","Vambraces of the Sadist","Soulforge Bracers","Berserker Bracers","Spike Crested Bracers"],
+    ["Hands","Gilded Gauntlets","Soulforge Gauntlets","Theramore Gauntlets","Devilsaur Gauntlets","Death Grips"],
+    ["Waist","Cloudrunner Girdle","Soulforge Belt","Belt of the Archmage","Omokk’s Girth Restrainer","Lightforge Belt"],
+    ["Legs","Outrider Leggings","Soulforge Legplates","Pristine Scorpid Leggings","Sentinel’s Lamellar Legguards","Outrider’s Plate Legguards","Cloudkeeper Legplates"],
+    ["Feet","Greaves of Withering Despair","Soulforge Warboots","Furbolg Berserker’s Boots","Bloodmail Boots","Highlander’s Lamellar Greaves"]
+  ],
+  "Jewelry and weapons":[
+    ["Neck","Sentimental Locket","Nacreous Shell Necklace","Mark of Fordring","Beads of Ogre Might","Amulet of the Darkmoon"],
+    ["Finger 1","Chivalrous Signet","Don Julio’s Band","Channeler’s Ring","Elemental Focus Band","Blackstone Ring"],
+    ["Finger 2","(Empty)","Don Julio’s Band","Channeler’s Ring","Cutthroat’s Signet","Blackstone Ring"],
+    ["Trinket 1","Carrot on a Stick","Heart of Wyrmthalak","Blackhand’s Breadth","Hand of Justice","Darkmoon Card: Maelstrom"],
+    ["Trinket 2","Heart of Wyrmthalak","Blackhand’s Breadth","Hand of Justice","Adaptive Combat Assistant","Highborne Research Tablet"],
+    ["Two-Hand Weapon","Relentless Scythe","Destiny","Stoneslayer","Blackblade of Shahram","Blackrock Slicer"],
+    ["Libram","(Empty)","Libram of Fervor","Libram of Law"]
+  ]
+};
+// Stable item keys use the same slot/name convention as the shared archive.
+const items=[];
+function add(slot,name,source,kind="recommendation"){items.push({section:slot==="Neck"||slot.startsWith("Finger")||slot.startsWith("Trinket")||slot.includes("Weapon")||slot==="Libram"?"Jewelry and weapons":"Armor",slot,name,source,kind})}
+for(const [section,slots] of Object.entries(characterGear)) for(const row of slots){
+  const [slot,current,...rest]=row;
+  if(current!=="(Empty)")add(slot,current,"Equipped on Stahlrik · Blizzard armory","current");
+  // Recommendation labels are retained from the current guide; the first slot entry is often the equipped item.
+  const recs=rest.flatMap(x=>Array.isArray(x)?x:typeof x==="string"?[[x,"WoW: Forever Retribution BiS guide"]]:[]);
+  for(const [name,source] of recs)add(slot,name,source);
+}
+// Include the exact armory baseline, including slots not represented in the recommendation table.
+// Use a single canonical slot entry per item and retain ranking order.
+const slotOrder=["Head","Neck","Shoulders","Back","Chest","Wrists","Hands","Waist","Legs","Feet","Finger 1","Finger 2","Trinket 1","Trinket 2","Two-Hand Weapon","Libram"];
+const catalog={};
+for(const slot of slotOrder){
+  const candidates=items.filter(item=>item.slot===slot);
+  if(!candidates.length)continue;
+  const seen=new Set();catalog[slot]=candidates.filter(item=>{if(seen.has(item.name))return false;seen.add(item.name);return true;});
+}
+const archivedNames=new Set(["Soulforge Greathelm","Soulforge Spaulders","Soulforge Breastplate","Soulforge Bracers","Soulforge Gauntlets","Soulforge Belt","Soulforge Legplates","Soulforge Warboots","Lionheart Helm"]);
+const aliases={Shoulders:"Shoulder",Wrists:"Wrist",Hands:"Hands",Waist:"Waist",Legs:"Legs",Feet:"Feet",Head:"Head",Chest:"Chest"};
+const archiveSlot={"Soulforge Greathelm":"Head","Soulforge Spaulders":"Shoulders","Soulforge Breastplate":"Chest","Soulforge Bracers":"Wrists","Soulforge Gauntlets":"Hands","Soulforge Belt":"Waist","Soulforge Legplates":"Legs","Soulforge Warboots":"Feet","Lionheart Helm":"Head"};
+const archivedSources={"Soulforge Greathelm":"Paladin Tier 0.5 · Soulforge","Soulforge Spaulders":"Paladin Tier 0.5 · Soulforge","Soulforge Breastplate":"Paladin Tier 0.5 · Soulforge","Soulforge Bracers":"Paladin Tier 0.5 · Soulforge","Soulforge Gauntlets":"Paladin Tier 0.5 · Soulforge","Soulforge Belt":"Paladin Tier 0.5 · Soulforge","Soulforge Legplates":"Paladin Tier 0.5 · Soulforge","Soulforge Warboots":"Paladin Tier 0.5 · Soulforge","Lionheart Helm":"Blacksmithing · requested archive"};
+for(const name of archivedNames){const slot=archiveSlot[name];catalog[slot]??=[];if(!catalog[slot].some(item=>item.name===name))catalog[slot].push({slot,name,source:archivedSources[name],kind:"recommendation"});}
+function key(slot,name){const section=slot==="Neck"||slot.startsWith("Finger")||slot.startsWith("Trinket")||slot.includes("Weapon")||slot==="Libram"?"Jewelry and weapons":"Armor";return (section+"-"+slot+"-"+name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+const storageKey="wow-forever-stahlrik-retribution-owned-v1";let owned={};try{owned=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{owned={}}
+let removed=new Set(),sharedStatus="loading",unsubscribe=()=>{};
+const gearRoot=document.querySelector("#gear"),archiveRoot=document.querySelector("#archiveList"),statusRoot=document.querySelector("#sharedStatus");
+function render(){gearRoot.replaceChildren();archiveRoot.replaceChildren();let visible=0,checked=0,archived=0;
+  for(const [slot,items] of Object.entries(catalog)){
+    const active=items.filter(item=>!removed.has(key(slot,item.name)));const archivedItems=items.filter(item=>removed.has(key(slot,item.name)));
+    if(active.length){const card=document.createElement("article");card.className="slot";const h=document.createElement("h3"),t=document.createElement("span"),s=document.createElement("span");t.textContent=slot;s.className="status";h.append(t,s);const list=document.createElement("div");list.className="items";
+      active.forEach((item,index)=>{visible++;const row=document.createElement("div");row.className="item"+(item.kind==="current"?" current":"");const input=document.createElement("input");input.type="checkbox";input.checked=Boolean(owned[key(slot,item.name)]);input.dataset.owned=key(slot,item.name);if(input.checked)checked++;const rank=document.createElement("span");rank.className="rank";rank.textContent=item.kind==="current"?"•":String(index+1)+".";const copy=document.createElement("span"),name=document.createElement("span"),source=document.createElement("span");name.className="item-name";name.textContent=item.name;source.className="source";source.textContent=item.source;copy.append(name,source);row.append(input,rank,copy);list.append(row);
+        if(item.kind!=="current"){const actions=document.createElement("div"),button=document.createElement("button");actions.className="actions";button.type="button";button.textContent="Archive item";button.dataset.remove=key(slot,item.name);button.disabled=sharedStatus!=="ready";actions.append(button);list.append(actions)}
+      });card.append(h,list);if(active.some(item=>owned[key(slot,item.name)]))card.classList.add("complete");gearRoot.append(card);s.textContent=active.some(item=>owned[key(slot,item.name)])?"✓ Covered":"Recommendations";
+    }
+    if(archivedItems.length){const section=document.createElement("section");section.className="archive-slot";const h=document.createElement("h3");h.textContent=slot;section.append(h);for(const item of archivedItems){archived++;const row=document.createElement("div"),copy=document.createElement("span"),n=document.createElement("strong"),src=document.createElement("span"),actions=document.createElement("div"),restore=document.createElement("button");row.className="item-entry";n.textContent=item.name;src.className="source";src.textContent=" · "+item.source;copy.append(n,src);actions.className="actions";restore.type="button";restore.textContent="Restore to list";restore.dataset.restore=key(slot,item.name);restore.disabled=sharedStatus!=="ready";actions.append(restore);row.append(copy,actions);section.append(row)}archiveRoot.append(section)}
+  }
+  if(!archived){const p=document.createElement("p");p.className="empty";p.textContent="No archived items.";archiveRoot.append(p)}
+  document.querySelector("#progress").max=Math.max(visible,1);document.querySelector("#progress").value=checked;document.querySelector("#progressText").textContent=checked+" of "+visible+" visible items owned · "+archived+" archived";try{localStorage.setItem(storageKey,JSON.stringify(owned))}catch{}
+}
+function showStatus(status,error){sharedStatus=status;statusRoot.textContent=({loading:"Loading shared archive…",ready:"Paladin shared archive connected.",unconfigured:"Shared archive storage is not configured.",offline:"Shared archive connection lost.",error:"Could not load the shared archive."}[status]||"Shared archive status unknown.")+(error?" "+error.message:"");render()}
+function connect(){unsubscribe();unsubscribe=window.WowSharedRemovals.subscribe(characterKey,data=>{removed=new Set(Object.entries(data||{}).filter(([,v])=>v).map(([id])=>id));render()},showStatus)}
+statusRoot.addEventListener("click",event=>{if(event.target.closest("[data-reconnect]"))connect()});
+document.addEventListener("change",event=>{if(event.target.matches("[data-owned]")){owned[event.target.dataset.owned]=event.target.checked;render()}});
+document.addEventListener("click",async event=>{const remove=event.target.closest("[data-remove]"),restore=event.target.closest("[data-restore]");if(!remove&&!restore)return;const button=remove||restore,id=button.dataset.remove||button.dataset.restore;if(sharedStatus!=="ready")return;button.disabled=true;try{await window.WowSharedRemovals.setRemoved(characterKey,id,Boolean(remove));if(remove)removed.add(id);else removed.delete(id)}catch(error){showStatus("error",error)}finally{render()}});
+document.querySelector("#reset").addEventListener("click",()=>{if(!confirm("Clear your local owned marks?"))return;owned={};render()});connect();
+</script>
+</body></html>
+
