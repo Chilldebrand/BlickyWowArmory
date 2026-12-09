@@ -19,7 +19,8 @@ create policy "Public can read removed checklist items"
     'protection-warrior-blicky-bambino',
     'beast-mastery-hunter-big-squirt',
     'restoration-druid-cheddar-wapp',
-    'balance-druid-cheddar-wapp'
+    'balance-druid-cheddar-wapp',
+    'retribution-paladin-stahlrik-thebald'
   ));
 
 create policy "Public can add removed checklist items"
@@ -29,7 +30,8 @@ create policy "Public can add removed checklist items"
       'protection-warrior-blicky-bambino',
       'beast-mastery-hunter-big-squirt',
       'restoration-druid-cheddar-wapp',
-      'balance-druid-cheddar-wapp'
+      'balance-druid-cheddar-wapp',
+    'retribution-paladin-stahlrik-thebald'
     ) and item_key ~ '^[a-z0-9-]{1,180}$'
   );
 
@@ -39,6 +41,19 @@ create policy "Public can restore removed checklist items"
     'protection-warrior-blicky-bambino',
     'beast-mastery-hunter-big-squirt',
     'restoration-druid-cheddar-wapp',
-    'balance-druid-cheddar-wapp'
+    'balance-druid-cheddar-wapp',
+    'retribution-paladin-stahlrik-thebald'
   ));
 
+
+insert into public.wow_bis_removed_items (character_key, item_key) values
+  ('retribution-paladin-stahlrik-thebald', 'armor-head-soulforge-greathelm'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-head-lionheart-helm'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-shoulders-soulforge-spaulders'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-chest-soulforge-breastplate'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-wrists-soulforge-bracers'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-hands-soulforge-gauntlets'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-waist-soulforge-belt'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-legs-soulforge-legplates'),
+  ('retribution-paladin-stahlrik-thebald', 'armor-feet-soulforge-warboots')
+on conflict (character_key, item_key) do nothing;
